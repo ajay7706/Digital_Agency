@@ -6,12 +6,14 @@
   html {
     scroll-behavior: smooth;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    color: #0f172a;
+    color: #202b38;
     background-color: #ffffff;
   }
 
   body {
     overflow-x: hidden;
+    color: #202b38;
+    background-color: #ffffff;
   }
 
   h1,
@@ -21,11 +23,12 @@
   h5,
   h6 {
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    color: #14243a;
     letter-spacing: -0.02em;
   }
 
   *:focus-visible {
-    outline: 2px solid #3b82f6;
+    outline: 2px solid #2463a6;
     outline-offset: 2px;
   }
 }
@@ -40,11 +43,11 @@
   }
 
   .card-surface {
-    @apply rounded-2xl border border-line bg-white transition-all duration-300;
+    @apply rounded-2xl border border-line bg-white shadow-[0_2px_10px_-6px_rgba(20,36,58,0.08)] transition-all duration-300;
   }
 
   .card-surface-hover {
-    @apply card-surface hover:border-brand/40 hover:shadow-[0_12px_32px_-16px_rgba(15,23,42,0.14)];
+    @apply card-surface hover:border-brand/40 hover:shadow-[0_14px_34px_-16px_rgba(20,36,58,0.16)];
   }
 }
 

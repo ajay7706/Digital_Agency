@@ -1,19 +1,14 @@
-# Vantage North — Digital Marketing & Creative Agency (Frontend Only)
+# Vantage North — Digital Growth & Technology Agency (Frontend)
 
-Responsive React.js + Tailwind CSS + React Router frontend built for a premium digital marketing and creative agency. Ready for future Node.js, Express.js, and MongoDB / headless CMS integration.
+International Digital Growth & Technology Agency frontend targeting clients in India, USA, UK, Canada, Australia, UAE, and globally. Built by updating the existing React + Vite + Tailwind + React Router repository (no backend, database, or authentication exists yet).
 
-## Tech Stack
-- **React 18** + **Vite 6**
-- **Tailwind CSS 3.4** with custom design tokens matching the brand palette:
-  - Deep Navy: `#0F172A`
-  - Primary Blue: `#3B82F6`
-  - Light Background: `#F8FAFC`
-  - Grey Text: `#94A3B8`
-  - Soft Grey: `#E5E7EB`
-  - White: `#FFFFFF`
-- **React Router DOM v6**
-- **Lucide React** icons
-- **Recharts** (lazy-loaded on Case Study pages only)
+## Brand Color System
+- Deep Navy: `#14243A` (`navy`)
+- Professional Blue: `#2463A6` (`brand`)
+- Light Blue: `#EAF2FA` (`brand-soft`)
+- White: `#FFFFFF`
+- Light Grey: `#F4F6F8` (`surface`)
+- Dark Text: `#202B38` (`ink`)
 
 ## Running Locally
 ```bash
@@ -23,47 +18,24 @@ npm run dev
 Production build:
 ```bash
 npm run build
-npm run preview
 ```
 
-## Project Structure
-```
-src/
-  api/client.js              # Backend-ready API facade (currently mocked)
-  data/
-    siteConfig.js            # Branding, nav, contact placeholders, process steps
-    servicesData.js          # Exact 6 categories + 9 priority service detail pages
-    workData.js              # Demonstration "Concept Work" case studies
-    portfolioData.js         # Photography & video gallery with filter metadata
-    insightsData.js          # CMS-ready editorial articles
-    teamData.js              # Editable team placeholder cards
-    legalData.js             # Privacy, Cookies & Terms placeholder content
-  components/
-    ui/                      # Button, Badge, SectionHeading, Breadcrumbs, SmartImage, FaqAccordion, RevealOnScroll
-    layout/                  # Header (6-item Services dropdown + mobile drawer), Footer, Layout
-    cards/                   # ServiceCard, ProjectCard, ArticleCard, TestimonialCard, TeamCard
-    sections/                # ProcessSteps, CtaSection, EnquiryForm
-  pages/                     # All route pages and dynamic templates
-```
+## Optional Environment Variables (`.env`)
+- `VITE_API_BASE_URL` — Connect `submitEnquiry` and `submitBookingRequest` in `src/api/client.js` to your Node.js / Express backend.
+- `VITE_CALENDLY_URL` — Embed a live Calendly / Cal.com booking calendar directly inside `/book-a-call`. Without this variable, `/book-a-call` clearly operates in honest **Request Mode**.
 
-## Routes
-- `/` — Homepage (exact required 13-section order)
-- `/services` — Services overview (exact 6 categories)
-- `/services/photography-video`
-- `/services/creative-design`
-- `/services/search-marketing`
-- `/services/paid-media`
-- `/services/social-content`
-- `/services/data-growth`
-- `/services/:categorySlug/:serviceSlug` — 9 priority service detail pages
-- `/work` and `/work/:slug` — Concept Work & case studies
-- `/portfolio` — Filterable photography & video portfolio with lightbox
-- `/about` — Agency intro, vision, mission, approach, process & team
-- `/contact` — Full enquiry form with validation, booking slot UI & WhatsApp CTA
-- `/insights` and `/insights/:slug` — Featured & editorial articles
-- `/privacy`, `/cookies`, `/terms` — Placeholder legal templates
+## Key Routes
+- `/` — 13-section redesigned homepage
+- `/services` — 5 service categories (A–E)
+- `/services/:categorySlug` & `/services/:categorySlug/:serviceSlug` — Category overview & individual detail pages
+- `/industries` & `/industries/:industrySlug` — 9 target industries
+- `/process` — 7-stage client journey timeline
+- `/work` & `/work/:slug` — Sample / Demo projects across Website, E-commerce, SaaS, Web Apps, Mobile Apps, Dashboards & Analytics, and AI & Automation (`/portfolio` redirects to `/work`)
+- `/book-a-call` — Timezone-aware consultation booking experience
+- `/about` — Story, mission, vision, values, global approach & team placeholders
+- `/contact` — Global enquiry form (country, phone code, currency & dynamic budget ranges)
+- `/insights` & `/insights/:slug` — Editorial articles
+- `/privacy`, `/cookies`, `/terms` — Placeholder legal pages
 
-## Future Backend Integration (Node.js / Express / MongoDB)
-1. Replace the mock implementation inside `src/api/client.js` (`submitEnquiry`) with a `fetch()` call to your Express endpoint (e.g., `POST /api/enquiries`).
-2. Swap static exports in `src/data/*` with API queries or CMS hooks while keeping the exact data shape.
-3. Replace placeholder contact details, showreel embed URL, approved client metrics, testimonials, team bios, and legal copy before launch.
+## Note on Client Portal & Admin Dashboard
+No backend, MongoDB database, authentication, or admin/client dashboard exists in this repository yet. They should only be built once connected to a real backend API and auth service.

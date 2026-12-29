@@ -1,911 +1,495 @@
 /**
- * Exact 6 Service Categories required by the brief.
- * Do NOT add extra categories.
- * Ready to be loaded dynamically from MongoDB / CMS later.
+ * Exact 5 Service Categories (A–E) for the Digital Growth & Technology Agency.
+ * Obsolete photography, videography, reel making, video production, event, drone,
+ * wedding, and product photography services have been completely removed.
+ *
+ * Notice clear differentiation:
+ * - Category B "SaaS Growth & AI Operations" = technical systems, data pipelines, & automated ops infrastructure.
+ * - Category C "SaaS Growth Team" & "AI Operations Team" = dedicated embedded cross-functional teams/pods executing weekly.
  */
 
 export const serviceCategories = [
   {
-    slug: 'photography-video',
-    title: 'Photography and Video',
-    shortTitle: 'Photography & Video',
-    icon: 'Camera',
-    badge: 'Studio Production',
+    slug: 'technology-development',
+    code: 'A',
+    title: 'Technology & Development',
+    shortTitle: 'Technology & Dev',
+    icon: 'Code2',
+    badge: 'Engineering & Product',
     shortDescription:
-      'Commercial shoots and motion production engineered to elevate brand perception and perform across paid, web, and retail.',
+      'Custom websites, WordPress, Shopify, full-stack web software, mobile apps, and conversion-focused UI/UX design engineered to scale.',
     heroDescription:
-      'From crisp e-commerce packshots to cinematic brand films and scroll-stopping reels, our production team shoots assets built to convert wherever they appear.',
+      'From high-speed corporate websites and Shopify storefronts to custom React, Node.js, and mobile applications, we build reliable digital products tailored for global growth.',
     image:
-      'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Studio camera equipment prepared for commercial photography production',
-    keyServices: [
-      'Product & e-commerce photography',
-      'Food, fashion & event shoots',
-      'Drone & post-production retouching',
-      'Reels, short video & brand films',
+      'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80',
+    alt: 'Software developer workspace building responsive web applications',
+    services: [
+      {
+        slug: 'website-development',
+        name: 'Website Development',
+        summary: 'Fast, responsive, SEO-ready corporate and marketing websites built for conversion across devices.',
+        problem: 'Slow, outdated websites weaken trust immediately and lose mobile visitors before they enquire.',
+        solution: 'We engineer clean React/Next.js or modern CMS-powered sites optimised for Core Web Vitals, accessibility, and clear enquiry journeys.',
+        included: ['Custom responsive page architecture', 'Speed & Core Web Vitals tuning', 'SEO-ready meta & schema structure', 'Secure enquiry & booking integration'],
+        deliverables: ['Production-ready Git codebase', 'Staging QA environment', 'Responsive mobile & desktop build', 'Handover & editing documentation'],
+      },
+      {
+        slug: 'wordpress-development',
+        name: 'WordPress Development',
+        summary: 'Custom, lightweight WordPress themes, clean block editing, plugin hygiene, and security-hardened CMS builds.',
+        problem: 'Bloated page-builder templates slow down WordPress sites, break on updates, and create security vulnerabilities.',
+        solution: 'We build modular, low-bloat WordPress experiences that give marketing teams easy publishing without sacrificing speed or stability.',
+        included: ['Custom theme / block architecture', 'ACF / structured content setup', 'Performance caching & image optimisation', 'Hardened admin & backup configuration'],
+        deliverables: ['Custom WordPress theme files', 'Editor training walkthrough', 'Staging-to-live migration', 'Core SEO & security checklist'],
+      },
+      {
+        slug: 'shopify-development',
+        name: 'Shopify Development',
+        summary: 'Conversion-focused Shopify storefronts, custom sections, checkout UX refinement, and app-stack optimisation.',
+        problem: 'Heavy third-party apps and clunky mobile product pages silently reduce add-to-cart and checkout completion.',
+        solution: 'We craft fast Shopify themes with clean collection filters, streamlined cart drawers, and reliable marketing pixel integrations.',
+        included: ['Store setup & custom Liquid sections', 'Mobile-first PDP & cart UX', 'Payment, shipping & tax configuration', 'GA4, Meta & Google Shopping tagging'],
+        deliverables: ['Optimised Shopify theme', 'Configured collection & SKU structure', 'QA across checkout & mobile flows', 'Post-launch handover guide'],
+      },
+      {
+        slug: 'web-software-development',
+        name: 'Web & Software Development',
+        summary: 'Full-stack SaaS products, client portals, admin panels, and custom business software built with React, Node.js, MongoDB, and Python.',
+        problem: 'Off-the-shelf tools and spreadsheets break down when teams need tailored workflows, permissions, and integrations.',
+        solution: 'We architect scalable APIs, clean databases, and intuitive web applications engineered for maintainability and future expansion.',
+        included: ['System architecture & API design', 'React/Next.js frontend & Node.js/Python backend', 'MongoDB / relational schema modelling', 'Third-party payment, CRM & webhook integrations'],
+        deliverables: ['Documented source repository', 'REST API specification', 'Database schema & deployment pipeline', 'UAT & technical handover docs'],
+      },
+      {
+        slug: 'mobile-app-development',
+        name: 'Mobile App Development',
+        summary: 'Cross-platform iOS and Android applications focused on smooth onboarding, responsive UI, and secure API integration.',
+        problem: 'Poor mobile UX, sluggish screens, and brittle sync logic cause rapid uninstalls after launch.',
+        solution: 'We design and engineer reliable mobile apps connected cleanly to your web platform, cloud backend, and push notification services.',
+        included: ['Product scoping & user flow mapping', 'Cross-platform mobile UI build', 'Backend API & auth integration', 'Device testing & store submission support'],
+        deliverables: ['App source codebase', 'API integration layer', 'QA build previews (iOS/Android)', 'Deployment checklist & store prep'],
+      },
+      {
+        slug: 'ui-ux-product-design',
+        name: 'UI/UX & Product Design',
+        summary: 'Research-led wireframes, accessible design systems, Figma prototypes, and conversion-focused web and SaaS interfaces.',
+        problem: 'Feature-rich software and websites still underperform when users feel confused, overwhelmed, or unsure what to click next.',
+        solution: 'We create structured, high-contrast UI systems in Figma that align visual polish with effortless user journeys.',
+        included: ['User journey & information architecture', 'Low-fidelity wireframes & clickable flows', 'Scalable Figma design tokens & components', 'Desktop & mobile developer handoff specs'],
+        deliverables: ['Master Figma project file', 'Interactive review prototype', 'Component & typography guidelines', 'Responsive breakpoint annotations'],
+      },
     ],
     problemsWeSolve: [
       {
-        title: 'Assets that look dated or inconsistent across channels',
-        description:
-          'We establish repeatable lighting, styling, and colour grading systems so every product page, ad, and social tile feels unmistakably cohesive.',
+        title: 'Slow, outdated digital platforms losing global buyers',
+        description: 'We replace fragile templates with clean, responsive, high-speed engineering tuned for Core Web Vitals and trust.',
       },
       {
-        title: 'High production spend with too few usable formats',
-        description:
-          'Every shoot plan captures hero landscape frames, 4:5 editorial crops, 9:16 social cuts, and clean product details in a single production window.',
+        title: 'Disconnected websites, apps, and business software',
+        description: 'Structured APIs and clean database architecture connect your marketing front-end smoothly to CRM, billing, and operations.',
       },
       {
-        title: 'Slow content turnarounds delaying campaign launches',
-        description:
-          'Integrated pre-production, on-set tethering, retouching, and motion editing move approved concepts from brief to launch-ready files smoothly.',
+        title: 'Unmaintainable codebases blocking future features',
+        description: 'Modular React, Next.js, Node.js, Shopify, and WordPress standards make future upgrades predictable and safe.',
       },
-    ],
-    servicesIncluded: [
-      { name: 'Product photography', detail: 'Studio hero, styled lifestyle, and macro texture frames.' },
-      { name: 'E-commerce photography', detail: 'Consistent catalogue, white-background, and ghost-mannequin imagery.' },
-      { name: 'Food photography', detail: 'Editorial plating, beverage motion, and hospitality menu suites.' },
-      { name: 'Fashion photography', detail: 'Lookbooks, studio campaigns, and outdoor editorial direction.' },
-      { name: 'Corporate and event photography', detail: 'Executive portraits, workspaces, conferences, and launches.' },
-      { name: 'Drone', detail: 'Licensed aerial stills and stabilised footage for venues, architecture, and brands.' },
-      { name: 'Retouching', detail: 'High-end colour accuracy, compositing, skin cleanup, and print prep.' },
-      { name: 'Reels and short video', detail: 'Vertical hook-led cuts paced specifically for Meta, TikTok, and Shorts.' },
-      { name: 'Brand films', detail: 'Narrative hero films, founder stories, and product launch cinema spots.' },
     ],
     deliverables: [
-      'Creative treatment, moodboards & shot list',
-      'Casting, location, prop & studio coordination',
-      'Raw capture review & colour-calibrated selects',
-      'Retouched web, e-commerce & print-ready exports',
-      'Multi-ratio video masters (16:9, 4:5, 9:16) with captions',
-      'Organised cloud asset library with usage documentation',
+      'Documented architecture & Figma prototypes',
+      'Clean version-controlled Git repositories',
+      'Responsive desktop, tablet & mobile builds',
+      'Cross-browser QA & staging approval links',
+      'Deployment, handover & team walkthrough guides',
+      'Clean analytics & SEO foundation readiness',
     ],
-    relatedWorkSlugs: ['maison-verre-skincare-launch', 'atelier-roast-editorial-suite'],
+    relatedWorkSlugs: ['atlas-corporate-web-platform', 'kanso-commerce-shopify-store', 'pulseboard-saas-platform'],
     faqs: [
       {
-        question: 'Can one shoot cover both e-commerce stills and paid social video?',
-        answer:
-          'Yes. Our call sheets are structured to run stills and motion units efficiently together, maximising asset volume from the same set, lighting, and talent.',
+        question: 'Which stack do you recommend for our website or software?',
+        answer: 'We match the stack to your goals: Shopify for e-commerce, WordPress for lightweight editorial CMS teams, and React/Next.js + Node.js/MongoDB or Python for custom web apps and SaaS.',
       },
       {
-        question: 'Do you handle styling, props, and locations?',
-        answer:
-          'We manage end-to-end production including art direction, prop sourcing, studio booking, food/fashion stylists, and call-sheet scheduling.',
-      },
-      {
-        question: 'How do you deliver final photography and video files?',
-        answer:
-          'Assets are delivered through a structured digital folder system optimised separately for web compression, paid ad specs, social formats, and high-res print.',
+        question: 'Do we receive full source code ownership after completion?',
+        answer: 'Yes. All custom repositories, cloud setups, and Figma design files belong to your company upon project completion.',
       },
     ],
   },
   {
-    slug: 'creative-design',
-    title: 'Creative Design',
-    shortTitle: 'Creative Design',
-    icon: 'Layers',
-    badge: 'Brand & Visual Systems',
+    slug: 'data-ai-automation',
+    code: 'B',
+    title: 'Data, AI & Automation',
+    shortTitle: 'Data, AI & Auto',
+    icon: 'BrainCircuit',
+    badge: 'Intelligence & Systems',
     shortDescription:
-      'Disciplined visual identities, campaign creatives, motion graphics, 3D visuals, and conversion-focused landing page design.',
+      'Power BI dashboards, practical AI/ML solutions, automated business workflows, and technical SaaS & AI operations infrastructure.',
     heroDescription:
-      'Clear design earns trust in seconds. We craft scalable brand identities and modular creative systems tailored for modern screens, ad feeds, and landing experiences.',
+      'Turn scattered data and repetitive manual tasks into reliable automated systems—built with Power BI, Python, modern APIs, and auditable AI tooling.',
     image:
-      'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Minimalist brand identity design layout and creative system tools',
-    keyServices: [
-      'Brand identity systems',
-      'Performance ad & social creatives',
-      'Motion graphics & 3D visualisation',
-      'Landing page design',
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+    alt: 'Executive business intelligence dashboard and AI data workflow display',
+    services: [
+      {
+        slug: 'data-analytics-business-intelligence',
+        name: 'Data Analytics & Business Intelligence',
+        summary: 'Clean ETL pipelines, KPI governance, and executive Power BI dashboards unifying sales, marketing, and operations.',
+        problem: 'Teams waste hours reconciling conflicting spreadsheets instead of making timely commercial decisions.',
+        solution: 'We model your data cleanly and build interactive dashboards giving founders and managers one reliable source of truth.',
+        included: ['Data source audit & KPI dictionary', 'Automated ETL / cleaning pipelines', 'Interactive Power BI / BI dashboards', 'Regional, cohort & channel drill-downs'],
+        deliverables: ['Live BI dashboard suite', 'Data model documentation', 'Scheduled refresh setup', 'Executive walkthrough session'],
+      },
+      {
+        slug: 'ai-machine-learning',
+        name: 'AI & Machine Learning',
+        summary: 'Practical, business-grounded AI copilots, document processing, classification models, and LLM integrations.',
+        problem: 'Hype-driven AI experiments fail when disconnected from clean data, privacy safeguards, and real workflows.',
+        solution: 'We scope narrow, high-ROI AI and Python ML implementations equipped with evaluation checks and human review gates.',
+        included: ['Use-case feasibility & data readiness audit', 'LLM / API integration & prompt pipelines', 'RAG knowledge search & document extraction', 'Quality evaluation & safety guardrails'],
+        deliverables: ['Working AI service / API module', 'Prompt & evaluation documentation', 'Integration runbook', 'Monitoring & cost-control notes'],
+      },
+      {
+        slug: 'business-automation',
+        name: 'Business Automation',
+        summary: 'End-to-end CRM, lead routing, invoicing, Slack/WhatsApp, and reporting automations that remove manual bottlenecks.',
+        problem: 'Repetitive copy-paste handoffs slow down customer responses and introduce avoidable human error.',
+        solution: 'We connect your forms, CRM, email, databases, and internal alerts using reliable webhook and API automation flows.',
+        included: ['Workflow mapping & bottleneck audit', 'CRM, email & webhook orchestration', 'Error handling & retry alerts', 'Automated reporting & internal digests'],
+        deliverables: ['Live documented automation flows', 'Architecture diagram & credentials handover', 'Failure-alert configuration', 'Team SOP documentation'],
+      },
+      {
+        slug: 'saas-growth-ai-operations',
+        name: 'SaaS Growth & AI Operations',
+        summary: 'Technical infrastructure project: connecting product telemetry, CRM attribution, automated onboarding triggers, and AI-assisted ops pipelines.',
+        problem: 'SaaS platforms lose growth leverage when product usage signals, billing data, and customer ops remain isolated in separate tools.',
+        solution: 'Unlike an ongoing retainer pod (see Category C), this systems-focused service designs and engineers the technical data, telemetry, and AI automation backbone itself.',
+        included: ['Product-to-CRM telemetry architecture', 'Automated trial & churn-risk triggers', 'AI-assisted support & brief enrichment pipelines', 'Unified MRR, CAC & activation data views'],
+        deliverables: ['Telemetry & event taxonomy blueprint', 'Live automated SaaS ops workflows', 'Executive SaaS health dashboard', 'Technical handover documentation'],
+      },
     ],
     problemsWeSolve: [
       {
-        title: 'Weak brand recall in crowded digital feeds',
-        description:
-          'We build distinctive typographic, colour, and layout rules so audiences recognise your ads and content before reading the logo.',
+        title: 'Conflicting numbers across CRM, ads, and finance',
+        description: 'Standardised data models and Power BI dashboards remove reporting guesswork.',
       },
       {
-        title: 'Creative fatigue slowing down paid media accounts',
-        description:
-          'Modular ad templates let us test fresh hooks, offers, proof angles, and visual formats rapidly without sacrificing craft.',
+        title: 'Teams buried in repetitive manual triage',
+        description: 'Documented automations handle routing, enrichment, alerts, and reporting reliably around the clock.',
       },
       {
-        title: 'Landing pages that fail to match the ad promise',
-        description:
-          'We design message-matched landing pages with clear hierarchy, proof sections, and friction-free mobile enquiry or checkout flows.',
+        title: 'Unstructured AI adoption with no measurable ROI',
+        description: 'Focused AI modules ship with clear evaluation checks, privacy guardrails, and practical human oversight.',
       },
-    ],
-    servicesIncluded: [
-      { name: 'Brand identity', detail: 'Logos, typography, colour architecture, tone cues, and brand books.' },
-      { name: 'Ad creatives', detail: 'Static, carousel, and dynamic display concepts structured for paid testing.' },
-      { name: 'Social creatives', detail: 'Editable editorial post grids, stories, and launch announcement packs.' },
-      { name: 'Motion graphics', detail: 'Kinetic typography, product callouts, logo stings, and explainer clips.' },
-      { name: '3D and creative visualisation', detail: 'Photorealistic product renders, packaging mockups, and spatial concepts.' },
-      { name: 'Landing page design', detail: 'Responsive Figma UI systems built for speed, clarity, and conversion.' },
     ],
     deliverables: [
-      'Master brand guideline documentation',
-      'Editable source design files (Figma / Adobe suite)',
-      'Multi-format paid ad and social creative kits',
-      'Motion graphic masters and modular templates',
-      '3D scene stills and turntable renders',
-      'Desktop and mobile landing page prototypes',
+      'Clean ETL & BI dashboard models',
+      'Auditable AI & LLM integration modules',
+      'Documented workflow automation blueprints',
+      'Telemetry schemas & alert monitoring',
+      'Security, privacy & cost-control notes',
+      'Team enablement & SOP guides',
     ],
-    relatedWorkSlugs: ['solis-audio-campaign-system', 'maison-verre-skincare-launch'],
+    relatedWorkSlugs: ['execpulse-powerbi-analytics-suite', 'workflowai-automation-engine'],
     faqs: [
       {
-        question: 'Can you refresh our existing identity instead of starting from zero?',
-        answer:
-          'Absolutely. We frequently evolve existing brands for digital readability, introducing cleaner typography, contrast, and modular campaign layouts while preserving equity.',
+        question: 'How does "SaaS Growth & AI Operations" differ from Category C Growth Teams?',
+        answer: 'Category B delivers the technical engineering and automation systems (data pipelines, dashboards, AI workflows, telemetry setup). Category C provides dedicated embedded specialists who operate and scale campaigns every week.',
       },
       {
-        question: 'Are landing page designs delivered ready for developers?',
-        answer:
-          'Yes. Every page ships with structured Figma components, responsive breakpoints, typography specs, spacing tokens, and interactive state notes.',
-      },
-      {
-        question: 'Do you support ongoing creative sprints for paid media?',
-        answer:
-          'Yes. Many clients pair Creative Design with Paid Media so performance learnings feed directly into the next batch of creative variations.',
+        question: 'Do you keep company data private when building AI workflows?',
+        answer: 'Yes. We design privacy-first architectures with scoped API keys, minimal data retention, and human review gates before client-facing outputs.',
       },
     ],
   },
   {
-    slug: 'search-marketing',
-    title: 'Search Marketing',
-    shortTitle: 'Search Marketing',
-    icon: 'Search',
-    badge: 'Organic & AI Search',
+    slug: 'growth-teams',
+    code: 'C',
+    title: 'Growth Teams',
+    shortTitle: 'Growth Teams',
+    icon: 'Users',
+    badge: 'Dedicated Execution Pods',
     shortDescription:
-      'Capture high-intent demand across classic search engines and AI-powered answer platforms with technical rigour and structured content.',
+      'Embedded cross-functional teams operating on monthly sprints to scale creators, e-commerce brands, SaaS products, and AI operations.',
     heroDescription:
-      'Search behaviour is evolving rapidly. We pair rock-solid technical SEO, commercial content, local visibility, and AI search readiness (GEO/AEO) so buyers find you first.',
+      'Skip slow multi-vendor hiring. Plug in a coordinated growth pod aligned around weekly sprints, shared KPIs, clear accountability, and continuous iteration.',
+    image:
+      'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80',
+    alt: 'Cross-functional digital growth team collaborating in a sprint review',
+    services: [
+      {
+        slug: 'creator-growth-team',
+        name: 'Creator Growth Team',
+        summary: 'A dedicated pod helping creators, coaches, and personal brands build funnels, websites, products, email flows, and audience monetisation.',
+        problem: 'Growing audiences stall financially without structured landing pages, product tech, email capture, and repeatable launch execution.',
+        solution: 'Our pod manages your digital infrastructure, offer pages, lead magnets, distribution analytics, and monetisation systems behind the scenes.',
+        included: ['Creator web hub & funnel builds', 'Digital product & membership tech', 'Email capture & launch automation', 'Audience analytics & offer optimisation'],
+        deliverables: ['Dedicated weekly sprint cadence', 'Live funnel & offer pages', 'Monthly monetisation dashboard', 'Async Slack/call coordination'],
+      },
+      {
+        slug: 'ecommerce-growth-team',
+        name: 'E-commerce Growth Team',
+        summary: 'Embedded specialists uniting Shopify optimisation, paid shopping, Meta Ads, SEO, CRO, and revenue analytics for online stores.',
+        problem: 'Online stores struggle when dev fixes wait weeks while ad buyers burn spend on unoptimised product pages.',
+        solution: 'One integrated team ships storefront improvements, refreshes ad strategies, tunes feeds, and optimises conversion rates together.',
+        included: ['Ongoing Shopify / storefront dev sprints', 'Google Shopping & Meta Ads management', 'Technical SEO & collection optimisation', 'CRO testing & cohort reporting'],
+        deliverables: ['Weekly growth sprint board', 'Storefront & CRO deployments', 'Bi-weekly performance reviews', 'Live ROAS & margin reporting'],
+      },
+      {
+        slug: 'saas-growth-team',
+        name: 'SaaS Growth Team',
+        summary: 'A dedicated ongoing squad running acquisition, landing page sprints, technical SEO, product onboarding experiments, and lifecycle nurturing.',
+        problem: 'SaaS founders need consistent experimentation across marketing pages, paid search, SEO, and onboarding—not disconnected one-off projects.',
+        solution: 'Our embedded pod operates alongside your product team each week to drive qualified demos, trial activations, and retention improvements.',
+        included: ['Dedicated growth strategist, dev & marketer', 'Rapid landing page & SEO cluster execution', 'Google/LinkedIn demand & trial campaigns', 'Activation & conversion experiment sprints'],
+        deliverables: ['Quarterly growth OKR roadmap', 'Weekly sprint output & demos', 'Experiment win/loss log', 'Pipeline & CAC dashboard reviews'],
+      },
+      {
+        slug: 'ai-operations-team',
+        name: 'AI Operations Team',
+        summary: 'An ongoing specialist pod that continuously maintains, improves, trains, and expands your internal AI workflows and business automations.',
+        problem: 'Automations and AI tools degrade over time as APIs change, prompts drift, and new team processes emerge.',
+        solution: 'Instead of a one-time build, our AI Operations Team acts as your fractional automation desk—monitoring runs, refining prompts, and shipping new workflows every month.',
+        included: ['Proactive monitoring of live AI & webhook flows', 'Monthly new workflow discovery & rollout', 'Prompt quality QA & cost optimisation', 'Staff enablement & governance updates'],
+        deliverables: ['Ongoing SLA automation support', 'Monthly efficiency & uptime digest', 'New workflow releases per sprint', 'Updated SOP & prompt registry'],
+      },
+    ],
+    problemsWeSolve: [
+      {
+        title: 'Hiring multiple full-time specialists takes months',
+        description: 'Deploy an experienced cross-functional pod immediately across engineering, growth, data, and automation.',
+      },
+      {
+        title: 'Zero coordination between developers and marketers',
+        description: 'Growth Teams share one backlog, one KPI scorecard, and one weekly sprint rhythm.',
+      },
+      {
+        title: 'Systems going stale after initial launch',
+        description: 'Ongoing pods continuously test, maintain, and compound performance month after month.',
+      },
+    ],
+    deliverables: [
+      'Dedicated team pod & sprint manager',
+      'Shared weekly task & experiment backlog',
+      'Transparent monthly KPI scorecards',
+      'Async updates across global timezones',
+      'Quarterly roadmap & executive reviews',
+      'Full documentation of every shipped asset',
+    ],
+    relatedWorkSlugs: ['pulseboard-saas-platform', 'kanso-commerce-shopify-store'],
+    faqs: [
+      {
+        question: 'How is an embedded Growth Team structured?',
+        answer: 'Each pod is tailored to your stage—combining a lead strategist with the exact mix of web developer, paid/SEO marketer, CRO specialist, or AI/automation engineer needed each month.',
+      },
+      {
+        question: 'Can we start with a smaller sprint before scaling a pod?',
+        answer: 'Yes. Many international clients begin with a focused 30-to-60-day roadmap sprint to validate collaboration and momentum first.',
+      },
+    ],
+  },
+  {
+    slug: 'digital-growth-marketing',
+    code: 'D',
+    title: 'Digital Growth & Marketing',
+    shortTitle: 'Digital Marketing',
+    icon: 'TrendingUp',
+    badge: 'Acquisition & Conversion',
+    shortDescription:
+      'Data-backed SEO, Google Ads, Meta Ads, social media management, B2B/B2C lead generation, and conversion rate optimization.',
+    heroDescription:
+      'Acquire qualified demand across search and social with transparent budgets, disciplined targeting, clean conversion tracking, and ongoing CRO testing.',
     image:
       'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Clean laptop workspace showing structured search and analytics planning',
-    keyServices: [
-      'Technical, local & e-commerce SEO',
-      'Commercial content SEO',
-      'AI search GEO / AEO optimisation',
-      'Integrated SEM alignment',
+    alt: 'Digital marketing strategist reviewing SEO and paid campaign dashboards',
+    services: [
+      {
+        slug: 'seo',
+        name: 'SEO',
+        summary: 'Technical SEO, commercial content architecture, local visibility, and AI-ready search clarity built for lasting organic demand.',
+        problem: 'Inconsistent blogging and neglected technical issues keep high-value service and product pages buried.',
+        solution: 'We fix crawl/speed bottlenecks, target high-intent buyer topics, strengthen schema markup, and track organic pipeline honestly.',
+        included: ['Technical & Core Web Vitals SEO audits', 'Intent-led keyword & page architecture', 'Local & international SEO structuring', 'Structured data & AI-search answer readiness'],
+        deliverables: ['Prioritised SEO execution roadmap', 'Optimised content & metadata briefs', 'Dev-ready technical tickets', 'Monthly organic query & lead reports'],
+      },
+      {
+        slug: 'google-ads',
+        name: 'Google Ads',
+        summary: 'High-intent Search, Shopping, Display, and remarketing campaigns engineered around strict negative keywords and net ROI.',
+        problem: 'Automated defaults and broad match sprawl quietly waste budget on irrelevant clicks.',
+        solution: 'We structure clean campaigns tied to verified conversion signals, active query filtering, and message-matched landing pages.',
+        included: ['Account audit & waste elimination', 'Search, PMax & Shopping campaign structure', 'Negative keyword & bid governance', 'Enhanced conversion tracking verification'],
+        deliverables: ['90-day paid search roadmap', 'Weekly query & bid optimisation log', 'Landing page recommendations', 'Live spend & lead/ROAS dashboard'],
+      },
+      {
+        slug: 'meta-ads',
+        name: 'Meta Ads',
+        summary: 'Full-funnel Facebook and Instagram acquisition, structured creative angle testing, and disciplined remarketing.',
+        problem: 'Unstructured boosting and fatigued ad sets push CPMs up while lead quality drops.',
+        solution: 'We run methodical audience and messaging tests backed by clean pixel/CAPI signals and CRM feedback loops.',
+        included: ['Full-funnel campaign architecture', 'Hook, copy & offer testing matrix', 'Meta Pixel & Conversions API QA', 'Sequenced remarketing without fatigue'],
+        deliverables: ['Monthly testing roadmap', 'Ad copy & briefing sheets', 'Weekly pacing & optimisation updates', 'Transparent performance summary'],
+      },
+      {
+        slug: 'social-media-management',
+        name: 'Social Media Management',
+        summary: 'Strategic editorial calendars, brand-consistent publishing, LinkedIn authority building, and community care.',
+        problem: 'Sporadic, off-tone posting weakens credibility when prospects research your company online.',
+        solution: 'We plan structured content pillars, write sharp business copy, manage scheduling, and monitor engagement metrics consistently.',
+        included: ['Channel voice & pillar framework', 'Monthly editorial & approval calendar', 'Copywriting, scheduling & formatting', 'Community care & insight reporting'],
+        deliverables: ['Social strategy playbook', 'Approved monthly content calendar', 'Consistent multi-channel publishing', 'Monthly engagement & traffic digest'],
+      },
+      {
+        slug: 'lead-generation',
+        name: 'Lead Generation',
+        summary: 'End-to-end B2B and B2C enquiry engines connecting targeted ads, SEO landing pages, CRM qualification, and follow-up.',
+        problem: 'Cheap form fills clog sales pipelines when campaigns optimise for quantity instead of buyer fit.',
+        solution: 'We align targeting, qualification questions, dedicated landing pages, and CRM feedback loops around sales-ready leads.',
+        included: ['ICP & offer positioning alignment', 'High-converting landing page wireframes', 'Multi-channel paid & organic capture', 'CRM routing & lead-quality scoring'],
+        deliverables: ['Funnel architecture blueprint', 'Live lead capture & tracking setup', 'Qualified pipeline reporting', 'Weekly cost-per-SQL optimisation'],
+      },
+      {
+        slug: 'conversion-rate-optimization',
+        name: 'Conversion Rate Optimization',
+        summary: 'Evidence-led UX audits, funnel diagnostics, and structured A/B experiments that lift revenue from existing traffic.',
+        problem: 'Sending more paid traffic to leaky, confusing pages multiplies wasted acquisition spend.',
+        solution: 'We diagnose drop-offs using analytics and usability audits, then test clear improvements across copy, hierarchy, and forms.',
+        included: ['GA4 funnel & drop-off diagnostics', 'Mobile UX & form friction audit', 'Prioritised ICE hypothesis backlog', 'Landing page iteration & test readouts'],
+        deliverables: ['Comprehensive CRO audit deck', 'Prioritised experiment roadmap', 'Wireframes / updated page specs', 'Post-test performance summaries'],
+      },
     ],
     problemsWeSolve: [
       {
-        title: 'Technical crawl issues holding back valuable pages',
-        description:
-          'We diagnose indexing traps, Core Web Vitals bottlenecks, schema gaps, and internal link weaknesses to give search engines clean access.',
+        title: 'Wasted ad budget on unqualified traffic',
+        description: 'Strict campaign hygiene, clean conversion signals, and message-matched landing pages protect every dollar.',
       },
       {
-        title: 'Traffic that looks busy in reports but fails to convert',
-        description:
-          'We prioritise commercial and high-intent topic clusters mapped directly to product categories, service pages, and buyer questions.',
+        title: 'Disconnected marketing channels competing for credit',
+        description: 'Unified tracking and CRM integration expose which channels genuinely generate qualified pipeline.',
       },
       {
-        title: 'Uncertain visibility in AI summaries and answer engines',
-        description:
-          'Through GEO/AEO practices—structured data, clear entity definitions, and authoritative concise answers—we position your brand for generative discovery.',
+        title: 'Flat conversion rates despite rising traffic',
+        description: 'Continuous CRO turns more existing visitors into booked calls, demos, and completed orders.',
       },
-    ],
-    servicesIncluded: [
-      { name: 'Technical SEO', detail: 'Site architecture, crawl hygiene, speed, canonicals, and structured schema.' },
-      { name: 'Local SEO', detail: 'Google Business Profile optimisation, citations, and regional landing clarity.' },
-      { name: 'E-commerce SEO', detail: 'Faceted navigation rules, category copy, product schema, and feed harmony.' },
-      { name: 'Content SEO', detail: 'Intent-led content briefs, pillar hubs, and editorial optimisation.' },
-      { name: 'AI search GEO/AEO', detail: 'Entity clarity, answer-focused formatting, and citation readiness for AI search.' },
-      { name: 'SEM', detail: 'Coordinated organic and paid search coverage to protect brand terms and gaps.' },
     ],
     deliverables: [
-      'Prioritised technical SEO audit & dev-ready tickets',
-      'Keyword & search-intent demand map',
-      'Structured data / JSON-LD implementation guidance',
-      'Monthly content calendar & optimised page briefs',
-      'GEO/AEO entity and answer-visibility review',
-      'Organic pipeline and query performance reporting',
+      'Channel strategy & 90-day growth roadmap',
+      'Audited tracking & conversion events',
+      'Structured campaign & SEO execution',
+      'Landing page & CRO testing specs',
+      'Weekly pacing logs & monthly reviews',
+      '100% client-owned ad & analytics accounts',
     ],
-    relatedWorkSlugs: ['nordic-cloud-search-architecture'],
+    relatedWorkSlugs: ['kanso-commerce-shopify-store', 'atlas-corporate-web-platform'],
     faqs: [
       {
-        question: 'What is the difference between SEO and GEO/AEO?',
-        answer:
-          'Traditional SEO focuses on ranking pages in search engine results. GEO (Generative Engine Optimisation) and AEO (Answer Engine Optimisation) ensure your brand facts, expertise, and answers are clearly structured to be surfaced and cited by AI-powered search experiences.',
+        question: 'Is ad spend billed separately from management fees?',
+        answer: 'Yes. Media budgets are paid directly to Google, Meta, or LinkedIn from your own ad account for complete transparency.',
       },
       {
-        question: 'How long before SEO changes show measurable momentum?',
-        answer:
-          'Technical fixes can improve crawlability and indexing within weeks, while compounding organic authority and competitive ranking gains typically build over 3 to 6 months.',
-      },
-      {
-        question: 'Do you coordinate organic SEO with our paid search team?',
-        answer:
-          'Yes. Sharing query conversion data between SEM and SEO avoids wasted spend and directs content toward search terms already proven to drive enquiries or revenue.',
+        question: 'Do you support international multi-currency ad campaigns?',
+        answer: 'Yes. We structure regional campaigns cleanly for India, USA, UK, Canada, Australia, UAE, and multi-market rollouts.',
       },
     ],
   },
   {
-    slug: 'paid-media',
-    title: 'Paid Media (PPC)',
-    shortTitle: 'Paid Media (PPC)',
-    icon: 'Target',
-    badge: 'Performance Acquisition',
+    slug: 'cloud-security-support',
+    code: 'E',
+    title: 'Cloud, Security & Support',
+    shortTitle: 'Cloud & Support',
+    icon: 'ShieldCheck',
+    badge: 'Reliability & Protection',
     shortDescription:
-      'Disciplined media buying across search, social, shopping, and video channels—paired with creative testing and transparent attribution.',
+      'Managed cloud hosting, zero-downtime deployments, database care, website security hardening, maintenance, and responsive technical support.',
     heroDescription:
-      'Media budgets work harder when account structure, tracking hygiene, landing pages, and fresh creative operate as one system. We manage acquisition with commercial discipline.',
+      'Keep mission-critical websites, stores, and web applications fast, backed up, patched, and dependable across every timezone with proactive engineering care.',
     image:
-      'https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Performance campaign planning and media analysis displayed on a clean screen',
-    keyServices: [
-      'Google & Microsoft Ads',
-      'Meta, LinkedIn & YouTube campaigns',
-      'Shopping & marketplace ads',
-      'Full-funnel remarketing',
+      'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
+    alt: 'Modern cloud server infrastructure and cybersecurity monitoring',
+    services: [
+      {
+        slug: 'cloud-hosting',
+        name: 'Cloud Hosting',
+        summary: 'Right-sized cloud infrastructure setup, CDN caching, SSL automation, and cost monitoring tailored to your traffic.',
+        problem: 'Underpowered shared hosting crashes during traffic spikes while misconfigured cloud servers silently run up steep bills.',
+        solution: 'We configure scalable, clean cloud hosting with proper caching, HTTPS, monitoring, and transparent billing ownership.',
+        included: ['Hosting architecture & provider selection', 'CDN, caching & SSL/TLS setup', 'Environment separation (dev/staging/prod)', 'Uptime & resource usage alerts'],
+        deliverables: ['Configured cloud environment', 'Infrastructure architecture map', 'Cost & scaling guidelines', 'Secure access handover'],
+      },
+      {
+        slug: 'website-deployment',
+        name: 'Website Deployment',
+        summary: 'Reliable CI/CD pipelines, DNS/SSL transitions, staging checks, and smooth zero-downtime production launches.',
+        problem: 'Manual FTP uploads and rushed DNS edits lead to broken links, lost emails, and unexpected site downtime.',
+        solution: 'We automate clean Git-based deployments with rollback safety, pre-launch SEO redirect checks, and DNS validation.',
+        included: ['Git CI/CD pipeline configuration', 'DNS, MX & SSL cutover checks', '301 redirect & sitemap verification', 'Rollback & post-launch smoke tests'],
+        deliverables: ['Automated deployment workflow', 'Go-live runbook checklist', 'Post-launch verification report', 'Rollback instructions'],
+      },
+      {
+        slug: 'database-management',
+        name: 'Database Management',
+        summary: 'Automated backups, schema indexing, performance tuning, and safe migrations for MongoDB and relational databases.',
+        problem: 'Unindexed queries slow entire apps down, while untested backups fail precisely when disaster strikes.',
+        solution: 'We implement reliable backup schedules, access least-privilege rules, query optimisation, and recovery testing.',
+        included: ['Automated backup & retention setup', 'Query indexing & bottleneck tuning', 'Access control & encryption hygiene', 'Safe schema migration procedures'],
+        deliverables: ['Backup & recovery policy doc', 'Performance audit & index updates', 'Monitoring alerts setup', 'Migration runbook'],
+      },
+      {
+        slug: 'website-security',
+        name: 'Website Security',
+        summary: 'Proactive hardening, firewall setup, vulnerability patching, malware cleanup prevention, and secure header policies.',
+        problem: 'Exposed admin panels, outdated plugins, and missing security headers invite downtime, spam, and data breaches.',
+        solution: 'We layer sensible security controls across application, server, and DNS layers to protect brand reputation and user trust.',
+        included: ['Vulnerability & plugin hygiene audit', 'WAF, rate-limiting & bot protection setup', 'Security headers, SSL & 2FA enforcement', 'Access rotation & audit review'],
+        deliverables: ['Security audit & remediation log', 'Hardened firewall & header rules', 'Backup & incident checklist', 'Periodic review schedule'],
+      },
+      {
+        slug: 'website-maintenance',
+        name: 'Website Maintenance',
+        summary: 'Scheduled core/dependency updates, broken-link checks, speed tune-ups, and small iterative content or UI tweaks.',
+        problem: 'Neglected websites slowly break across browsers, lose speed scores, and expose unpatched vulnerabilities.',
+        solution: 'Monthly maintenance keeps your site healthy, fast, and current through safe staging-tested updates.',
+        included: ['Core, plugin & npm package updates', 'Staging verification before live push', 'Automated uptime & broken-link sweeps', 'Routine speed & backup checks'],
+        deliverables: ['Monthly maintenance report', 'Tested update deployment log', 'Backup verification confirmation', 'Dedicated minor-edit hours'],
+      },
+      {
+        slug: 'technical-support',
+        name: 'Technical Support',
+        summary: 'Responsive ticketed engineering assistance resolving bugs, integration hiccups, DNS/email issues, and urgent fixes.',
+        problem: 'When a checkout, form, or API fails, waiting days for a freelancer directly costs leads and revenue.',
+        solution: 'Our technical support desk triages, diagnoses, and resolves issues quickly with clear status communication.',
+        included: ['Structured issue ticketing & triage', 'Bug investigation & patch releases', 'Third-party API & webhook debugging', 'Priority response windows for SLA clients'],
+        deliverables: ['Root-cause incident summaries', 'Tested code/config fixes', 'Preventive recommendations', 'Monthly support usage log'],
+      },
     ],
     problemsWeSolve: [
       {
-        title: 'Wasted ad spend on broad, unqualified clicks',
-        description:
-          'Tight campaign segmentation, negative keyword governance, clean feed attributes, and qualified conversion signals focus budget on real buyers.',
+        title: 'Unexpected downtime during launches or ad peaks',
+        description: 'Scalable cloud setups, CDN caching, and proactive uptime monitoring keep sites resilient.',
       },
       {
-        title: 'Disconnected media buyers and creative teams',
-        description:
-          'Because our studio sits next to our buyers, winning hooks get scaled quickly and fatigued ad sets are refreshed before costs spike.',
+        title: 'Security anxiety around outdated sites and plugins',
+        description: 'Scheduled staging-tested patching, hardened firewalls, and automated backups protect every asset.',
       },
       {
-        title: 'Platform dashboards claiming overlapping credit',
-        description:
-          'We reconcile ad platform metrics against clean CRM, GA4, and revenue tracking so budget allocation reflects net business impact.',
+        title: 'No reliable engineer to call when something breaks',
+        description: 'Clear SLA technical support removes panic when forms, integrations, or deployments need fast attention.',
       },
-    ],
-    servicesIncluded: [
-      { name: 'Google and Microsoft Ads', detail: 'High-intent search, PMax governance, brand protection, and display.' },
-      { name: 'Meta', detail: 'Full-funnel Facebook and Instagram acquisition structured around creative testing.' },
-      { name: 'LinkedIn', detail: 'Account-based and role-targeted B2B lead generation and thought-leadership promotion.' },
-      { name: 'YouTube', detail: 'Reach, consideration, and direct-response video sequences aligned to scripts.' },
-      { name: 'Shopping and marketplace ads', detail: 'Merchant Center feed optimisation, Shopping segmentation, and retail media.' },
-      { name: 'Remarketing', detail: 'Dynamic catalogue recovery and sequenced re-engagement without ad fatigue.' },
     ],
     deliverables: [
-      'Paid media account audit & restructuring roadmap',
-      'Channel budget split & testing framework',
-      'Weekly bid, query, audience & creative optimisations',
-      'Product feed & Merchant Center optimisation specs',
-      'Creative briefing feedback loops for production',
-      'Executive performance dashboard & sprint summaries',
+      'Cloud architecture & deployment pipelines',
+      'Automated backup & monitoring setup',
+      'Security hardening & remediation logs',
+      'Monthly maintenance health reports',
+      'Ticketed SLA technical support access',
+      'Full client ownership of cloud accounts',
     ],
-    relatedWorkSlugs: ['solis-audio-campaign-system', 'nordic-cloud-search-architecture'],
+    relatedWorkSlugs: ['pulseboard-saas-platform', 'fieldflow-operations-web-app'],
     faqs: [
       {
-        question: 'Do we keep full ownership of our ad accounts?',
-        answer:
-          'Always. Every ad account, pixel, product feed, and historical dataset remains strictly owned by your company.',
+        question: 'Can you maintain a website that another agency originally built?',
+        answer: 'Yes. We begin with a brief technical onboarding audit covering code health, hosting, backups, and security risks before starting ongoing care.',
       },
       {
-        question: 'Is ad spend included in your agency fee?',
-        answer:
-          'No. Media spend is billed directly by Google, Meta, Microsoft, LinkedIn, or marketplace platforms for complete financial transparency.',
-      },
-      {
-        question: 'Which platform should we start with?',
-        answer:
-          'It depends on your buying cycle and demand maturity. During Discovery, we map whether high-intent search, visual paid social, B2B LinkedIn, or shopping should lead.',
-      },
-    ],
-  },
-  {
-    slug: 'social-content',
-    title: 'Social and Content',
-    shortTitle: 'Social & Content',
-    icon: 'Share2',
-    badge: 'Community & Retention',
-    shortDescription:
-      'Consistent editorial presence, creator partnerships, sharp brand copywriting, and lifecycle email and WhatsApp programmes.',
-    heroDescription:
-      'Attention compounds when your brand shows up clearly and consistently. We combine editorial strategy, community management, creator workflows, and direct messaging to build loyal audiences.',
-    image:
-      'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Editorial content creation and social campaign planning workspace',
-    keyServices: [
-      'Social media management & marketing',
-      'Influencer & creator campaigns',
-      'Conversion-focused copywriting',
-      'Email & WhatsApp marketing',
-    ],
-    problemsWeSolve: [
-      {
-        title: 'Posting inconsistently with no cohesive brand voice',
-        description:
-          'Clear content pillars, editorial calendars, and tone guidelines turn reactive posting into a dependable brand asset.',
-      },
-      {
-        title: 'Unstructured creator collaborations with unclear output',
-        description:
-          'We handle vetting, briefs, usage rights coordination, deliverable tracking, and content whitelisting readiness.',
-      },
-      {
-        title: 'Traffic acquired once and never nurtured again',
-        description:
-          'Segmented email and WhatsApp flows convert first-time visitors, recover abandoned journeys, and grow repeat customer value.',
-      },
-    ],
-    servicesIncluded: [
-      { name: 'Social media management', detail: 'Editorial calendars, scheduling, community responses, and monthly reviews.' },
-      { name: 'Social media marketing', detail: 'Paid social amplification, launch calendars, and growth experiments.' },
-      { name: 'Influencer and creator campaigns', detail: 'Discovery, briefing, coordination, and usage-rights management.' },
-      { name: 'Copywriting', detail: 'Web pages, campaign scripts, ad hooks, newsletters, and editorial articles.' },
-      { name: 'Email and WhatsApp marketing', detail: 'Lifecycle automation flows, broadcast campaigns, and consent-led retention.' },
-    ],
-    deliverables: [
-      'Channel-specific content strategy & voice guide',
-      'Monthly social calendar with captions & creative briefs',
-      'Creator shortlist, briefing deck & tracking sheet',
-      'Campaign and website copy decks',
-      'Email & WhatsApp automation architecture and templates',
-      'Engagement, retention & assisted-conversion reporting',
-    ],
-    relatedWorkSlugs: ['atelier-roast-editorial-suite', 'maison-verre-skincare-launch'],
-    faqs: [
-      {
-        question: 'Can you shoot the photo and video assets for our social calendar?',
-        answer:
-          'Yes. Pairing Social and Content with our in-house Photography and Video studio keeps your grid cohesive and removes coordination friction.',
-      },
-      {
-        question: 'How do you approach WhatsApp marketing responsibly?',
-        answer:
-          'We design strictly opt-in, permission-based WhatsApp flows focused on genuinely useful updates—order notifications, consultation reminders, and curated launches—never spam.',
-      },
-      {
-        question: 'Do you handle comment and DM moderation?',
-        answer:
-          'We agree clear response playbooks and escalation guidelines for enquiries, product questions, and community comments during business hours.',
-      },
-    ],
-  },
-  {
-    slug: 'data-growth',
-    title: 'Data and Growth',
-    shortTitle: 'Data & Growth',
-    icon: 'BarChart3',
-    badge: 'Analytics & Conversion',
-    shortDescription:
-      'Trustworthy tracking, decision-ready dashboards, conversion optimisation, automation, AI workflows, and senior growth consulting.',
-    heroDescription:
-      'Growth stalls when teams cannot trust their numbers. We clean up measurement foundations, build clear executive dashboards, streamline operations with automation, and improve conversion rates systematically.',
-    image:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Executive analytics dashboard and growth data strategy setup',
-    keyServices: [
-      'Marketing analytics & dashboards',
-      'Tracking setup & attribution',
-      'Conversion optimisation (CRO)',
-      'Automation, AI workflows & consulting',
-    ],
-    problemsWeSolve: [
-      {
-        title: 'Conflicting numbers across analytics, CRM, and ad platforms',
-        description:
-          'We audit tags, event schemas, UTMs, and server-side tracking so every team aligns around one trustworthy source of truth.',
-      },
-      {
-        title: 'Reports filled with vanity metrics instead of decisions',
-        description:
-          'Role-specific dashboards surface cost per qualified lead, margin-aware ROAS, funnel drop-offs, and next-step priorities in seconds.',
-      },
-      {
-        title: 'Manual reporting and slow lead follow-up workflows',
-        description:
-          'Practical marketing automation and AI-assisted workflows eliminate repetitive handoffs while keeping human oversight in control.',
-      },
-    ],
-    servicesIncluded: [
-      { name: 'Marketing analytics', detail: 'GA4 audits, cohort analysis, channel contribution, and funnel diagnostics.' },
-      { name: 'Data visualisation dashboards', detail: 'Clean executive and channel dashboards built for rapid decisions.' },
-      { name: 'Tracking setup', detail: 'GTM architecture, consent mode, enhanced conversions, and server-side events.' },
-      { name: 'Conversion optimisation', detail: 'UX friction audits, hypothesis testing, heatmaps, and landing page experiments.' },
-      { name: 'Marketing automation', detail: 'CRM lead routing, lifecycle triggers, scoring, and Slack/email alerts.' },
-      { name: 'AI workflows', detail: 'Safe, auditable AI-assisted research, tagging, and reporting pipelines.' },
-      { name: 'Strategy consulting', detail: 'Quarterly commercial roadmaps, team capability audits, and channel investment guidance.' },
-    ],
-    deliverables: [
-      'Measurement plan & event taxonomy blueprint',
-      'Audited GTM, GA4 & platform conversion tracking setup',
-      'Custom live reporting dashboard & data dictionary',
-      'Prioritised CRO test backlog & experiment readouts',
-      'Documented automation and AI workflow SOPs',
-      'Quarterly executive strategy review deck',
-    ],
-    relatedWorkSlugs: ['nordic-cloud-search-architecture'],
-    faqs: [
-      {
-        question: 'Can you fix broken GA4 or Google Tag Manager setups before we run ads?',
-        answer:
-          'Yes—we strongly recommend it. Clean tracking prevents ad algorithms from optimising toward duplicate or low-value events.',
-      },
-      {
-        question: 'Will dashboards be easy for non-technical leadership to read?',
-        answer:
-          'That is our core design principle. We strip away clutter so founders and marketing leads can grasp pipeline health and channel ROI in under two minutes.',
-      },
-      {
-        question: 'What kind of AI workflows do you implement?',
-        answer:
-          'Practical, privacy-conscious automations such as lead enrichment summaries, search query clustering, creative brief structuring, and automated reporting digests—always with human QA.',
-      },
-    ],
-  },
-];
-
-/**
- * 9 Priority Service Detail Pages (within the 8–10 required target).
- * Other sub-services remain listed cleanly on their parent category pages.
- */
-export const priorityServices = [
-  {
-    slug: 'product-ecommerce-photography',
-    categorySlug: 'photography-video',
-    title: 'Product & E-commerce Photography',
-    eyebrow: 'Photography and Video',
-    summary:
-      'Consistent, high-converting packshots, styled product scenes, and macro texture imagery tailored for product pages, marketplaces, and paid ads.',
-    image:
-      'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Minimalist commercial product photography shot in clean studio light',
-    problem:
-      'Shoppers cannot touch your product online. Dim lighting, inconsistent framing, and mismatched colour tones quietly erode trust, raise return rates, and weaken paid shopping performance.',
-    solution:
-      'We build repeatable studio lighting setups and styling guides tailored to your catalogue—producing clean e-commerce essentials alongside elevated lifestyle imagery ready for ads and retail banners.',
-    whatsIncluded: [
-      'Pre-shoot creative direction and SKU shot list',
-      'Pure white or neutral seamless catalogue packshots',
-      'Styled hero compositions and prop-led lifestyle scenes',
-      'Colour-matched retouching and dust/reflection cleanup',
-      'Marketplace and Shopify-ready crop exports',
-      'Optional transparent PNG cut-outs for paid ad templates',
-    ],
-    deliverables: [
-      'Master TIFF archives + compressed WebP/JPG web suite',
-      'Consistent aspect ratios (1:1, 4:5, 16:9)',
-      'Retail & paid shopping compliant primary images',
-      'Shot-by-shot SKU file naming convention',
-    ],
-    process: [
-      { step: '01', title: 'Sample Intake & Brief', detail: 'Catalogue review, brand lighting guide, and SKU priority list.' },
-      { step: '02', title: 'Set Build & Lighting Test', detail: 'Reference frame signed off before full batch shooting begins.' },
-      { step: '03', title: 'Production Shoot', detail: 'Tethered studio capture ensuring sharp focus and angle consistency.' },
-      { step: '04', title: 'Retouching & Delivery', detail: 'Colour accuracy checks, format exports, and structured cloud handover.' },
-    ],
-    relatedWorkSlugs: ['maison-verre-skincare-launch', 'solis-audio-campaign-system'],
-    relatedServiceRefs: [
-      { categorySlug: 'photography-video', slug: 'brand-films-reels', label: 'Brand Films & Short-Form Reels' },
-      { categorySlug: 'creative-design', slug: 'ad-social-creatives', label: 'Performance Ad & Social Creatives' },
-    ],
-    faqs: [
-      {
-        question: 'Can we ship products directly to your studio?',
-        answer:
-          'Yes. We log incoming SKUs upon arrival, coordinate steaming/prep where needed, and arrange return shipping or archiving once selects are approved.',
-      },
-      {
-        question: 'How do you keep future product drops matching older imagery?',
-        answer:
-          'Every catalogue receives a saved lighting diagram, camera distance note, and colour grade profile so new releases blend seamlessly.',
-      },
-    ],
-  },
-  {
-    slug: 'brand-films-reels',
-    categorySlug: 'photography-video',
-    title: 'Brand Films & Short-Form Reels',
-    eyebrow: 'Photography and Video',
-    summary:
-      'Story-driven hero brand films paired with fast-paced vertical reels designed specifically for web headers, YouTube, Meta, and social discovery.',
-    image:
-      'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Cinema production crew filming a brand film on location',
-    problem:
-      'Too many businesses commission one long brand film that gathers dust on a homepage—with no vertical hooks, caption pacing, or cutdowns suited to modern social feeds.',
-    solution:
-      'We script and shoot modular cinema productions so a single shoot delivers your flagship brand film plus a library of sharp 6-to-30-second vertical reels and paid video variations.',
-    whatsIncluded: [
-      'Concept scripting, storyboarding, and hook planning',
-      'Director of photography, sound, lighting, and crew',
-      'Multi-camera capture for clean widescreen and vertical framing',
-      'Editorial cut, licensed music, sound design, and colour grade',
-      'Burned-in and SRT caption versions for silent autoplay feeds',
-      'Multiple opening hooks for paid media A/B testing',
-    ],
-    deliverables: [
-      '1 flagship brand film (60–120s, 4K master)',
-      'Cutdown teaser pack (15s and 30s)',
-      'Vertical reel suite (9:16) with hook variants',
-      'Clean raw B-roll highlights reel if scoped',
-    ],
-    process: [
-      { step: '01', title: 'Story & Hook Architecture', detail: 'Align core narrative with exact channel placements and runtimes.' },
-      { step: '02', title: 'Pre-Production', detail: 'Casting, location scouting, schedule, and technical camera prep.' },
-      { step: '03', title: 'Principal Photography', detail: 'Directed filming capturing both widescreen cinema and vertical social frames.' },
-      { step: '04', title: 'Edit, Grade & Versioning', detail: 'Structured review rounds delivering masters across every ratio.' },
-    ],
-    relatedWorkSlugs: ['maison-verre-skincare-launch', 'atelier-roast-editorial-suite'],
-    relatedServiceRefs: [
-      { categorySlug: 'photography-video', slug: 'product-ecommerce-photography', label: 'Product & E-commerce Photography' },
-      { categorySlug: 'paid-media', slug: 'google-meta-ads', label: 'Google, Microsoft & Meta Ads' },
-    ],
-    faqs: [
-      {
-        question: 'Can you edit reels from footage we already captured?',
-        answer:
-          'If existing footage meets quality and resolution standards, we can structure post-production edits—or recommend targeted pickup shoots where gaps exist.',
-      },
-      {
-        question: 'Are captions included for mobile feeds?',
-        answer:
-          'Yes. Most mobile viewers watch muted initially, so clean, on-brand typography captions are included across vertical cuts.',
-      },
-    ],
-  },
-  {
-    slug: 'brand-identity',
-    categorySlug: 'creative-design',
-    title: 'Brand Identity & Visual Systems',
-    eyebrow: 'Creative Design',
-    summary:
-      'Distinctive, digital-first identity systems—logos, typography, colour palettes, layout grids, and clear guidelines built to scale effortlessly.',
-    image:
-      'https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Editorial brand identity system swatches and stationery',
-    problem:
-      'A logo alone cannot carry a growing business. Without consistent typography, colour hierarchy, and digital component rules, every new deck, ad, and web page looks improvised.',
-    solution:
-      'We build disciplined, timeless visual identities designed specifically for modern web, mobile, social, and print applications—documented so internal teams and partners stay consistent.',
-    whatsIncluded: [
-      'Visual audit and competitive positioning review',
-      'Primary wordmark, monogram, and responsive logo lockups',
-      'Typography pairing and accessible colour system',
-      'Art direction guidelines for photography and motion',
-      'Core stationery, deck, or packaging applications',
-      'Comprehensive digital brand guidelines document',
-    ],
-    deliverables: [
-      'Vector logo suite (SVG, EPS, PDF, PNG)',
-      'Digital brand book PDF + Figma token library',
-      'Social profile & launch template kit',
-      'Presentation deck master layout',
-    ],
-    process: [
-      { step: '01', title: 'Brand Discovery', detail: 'Stakeholder interviews, audience cues, and category differentiation map.' },
-      { step: '02', title: 'Creative Territories', detail: 'Two clear visual directions presented in real-world mockups.' },
-      { step: '03', title: 'System Refinement', detail: 'Fine-tuning typography, grid proportions, contrast, and scalability.' },
-      { step: '04', title: 'Guidelines Handover', detail: 'Packaging clean assets and practical usage rules for your team.' },
-    ],
-    relatedWorkSlugs: ['solis-audio-campaign-system'],
-    relatedServiceRefs: [
-      { categorySlug: 'creative-design', slug: 'ad-social-creatives', label: 'Performance Ad & Social Creatives' },
-      { categorySlug: 'photography-video', slug: 'brand-films-reels', label: 'Brand Films & Short-Form Reels' },
-    ],
-    faqs: [
-      {
-        question: 'How long does a full brand identity engagement take?',
-        answer:
-          'Typically 4 to 8 weeks depending on feedback speed, stakeholder approvals, and the breadth of packaging or digital templates required.',
-      },
-      {
-        question: 'Will our team be able to edit templates after launch?',
-        answer:
-          'Yes. We build clean, organised Figma and presentation templates designed for everyday marketing teams to use confidently.',
-      },
-    ],
-  },
-  {
-    slug: 'ad-social-creatives',
-    categorySlug: 'creative-design',
-    title: 'Performance Ad & Social Creatives',
-    eyebrow: 'Creative Design',
-    summary:
-      'Modular static, carousel, and motion ad creative suites engineered to stop the scroll, explain value clearly, and fight creative fatigue.',
-    image:
-      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Modern abstract geometric design system used for performance ad creatives',
-    problem:
-      'Paid media algorithms rely heavily on creative diversity to reach new buyers. Relying on a single static ad graphic drives up frequency, wastes budget, and stalls acquisition.',
-    solution:
-      'We pair persuasive messaging hierarchies with sharp visual design—delivering structured testing batches across angles, formats, and placements every sprint.',
-    whatsIncluded: [
-      'Creative angle & hook matrix based on buyer objections',
-      'Static comparison, proof, editorial, and offer layouts',
-      'Swipeable multi-frame carousel storytelling packs',
-      'Lightweight motion ad variations with crisp text pacing',
-      'Platform-safe zoning for Meta, LinkedIn, YouTube, and Display',
-      'Iterative refreshes informed by live CTR and thumb-stop metrics',
-    ],
-    deliverables: [
-      'Multi-ratio ad sets (1:1, 4:5, 9:16, 16:9)',
-      'Editable Figma component library for rapid variations',
-      'Structured naming sheet mapped to ad test hypotheses',
-      'Motion MP4 exports optimised for fast feed loading',
-    ],
-    process: [
-      { step: '01', title: 'Performance & Angle Audit', detail: 'Review historical winners, comments, and competitor feed patterns.' },
-      { step: '02', title: 'Concept Wireframes', detail: 'Draft clear headline hooks and visual proofs before high-polish design.' },
-      { step: '03', title: 'Design & Motion Build', detail: 'Produce cohesive static and animated variants across required ratios.' },
-      { step: '04', title: 'Learn & Iterate', detail: 'Retire fatigued sets and double down on validated visual structures.' },
-    ],
-    relatedWorkSlugs: ['solis-audio-campaign-system', 'maison-verre-skincare-launch'],
-    relatedServiceRefs: [
-      { categorySlug: 'paid-media', slug: 'google-meta-ads', label: 'Google, Microsoft & Meta Ads' },
-      { categorySlug: 'social-content', slug: 'social-media-management', label: 'Social Media Management & Campaigns' },
-    ],
-    faqs: [
-      {
-        question: 'Can you adapt our existing product photography into ad sets?',
-        answer:
-          'Yes. We routinely build high-performing creative variations from client photo libraries, and advise when a targeted studio shoot will unlock stronger results.',
-      },
-      {
-        question: 'Do you write the ad copy and headlines too?',
-        answer:
-          'Yes. Visual layout and copywriting are developed together so headlines, proof badges, and CTAs work harmoniously in under two seconds.',
-      },
-    ],
-  },
-  {
-    slug: 'technical-seo',
-    categorySlug: 'search-marketing',
-    title: 'Technical & E-commerce SEO',
-    eyebrow: 'Search Marketing',
-    summary:
-      'Clean crawl architecture, Core Web Vitals tuning, structured schema, and category-level optimisation that help search engines rank your highest-value pages.',
-    image:
-      'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Structured web metrics and technical SEO architecture review',
-    problem:
-      'Bloated templates, duplicate filter URLs, broken redirects, and slow mobile rendering quietly block qualified organic traffic from reaching your core service and product pages.',
-    solution:
-      'We conduct deep engineering-grade SEO audits and turn findings into clear, prioritised implementation tickets—followed by ongoing monitoring and commercial category optimisation.',
-    whatsIncluded: [
-      'Full site crawl, indexation, and log/coverage diagnostics',
-      'Core Web Vitals and mobile performance review',
-      'Canonical, pagination, and faceted-filter architecture rules',
-      'Internal linking blueprint and orphan-page cleanup',
-      'Product, breadcrumb, FAQ, and Organisation schema guidance',
-      'International hreflang review where applicable',
-    ],
-    deliverables: [
-      'Prioritised technical SEO roadmap (impact vs. effort)',
-      'Developer-ready ticket specifications',
-      'Schema JSON-LD validation templates',
-      'Post-deployment QA crawl verification report',
-    ],
-    process: [
-      { step: '01', title: 'Deep Technical Crawl', detail: 'Benchmark index health, templates, speed, and rendering gaps.' },
-      { step: '02', title: 'Prioritised Action Plan', detail: 'Sequence fixes around revenue-critical pages first.' },
-      { step: '03', title: 'Dev Collaboration & QA', detail: 'Support implementation in staging and verify live deployments.' },
-      { step: '04', title: 'Ongoing Monitoring', detail: 'Guard against regressions across future site releases.' },
-    ],
-    relatedWorkSlugs: ['nordic-cloud-search-architecture'],
-    relatedServiceRefs: [
-      { categorySlug: 'search-marketing', slug: 'ai-search-geo-aeo', label: 'AI Search (GEO & AEO)' },
-      { categorySlug: 'data-growth', slug: 'analytics-tracking-cro', label: 'Analytics, Tracking & CRO' },
-    ],
-    faqs: [
-      {
-        question: 'Do you implement fixes directly or work with our developers?',
-        answer:
-          'We happily collaborate directly with your engineering team via clear tickets and staging QA, and can advise on CMS configuration adjustments.',
-      },
-      {
-        question: 'Is this suitable for Shopify, WordPress, or custom React sites?',
-        answer:
-          'Yes. Our recommendations are tailored to your specific stack—including SSR/prerendering nuances for modern JavaScript frontends.',
-      },
-    ],
-  },
-  {
-    slug: 'ai-search-geo-aeo',
-    categorySlug: 'search-marketing',
-    title: 'AI Search (GEO & AEO)',
-    eyebrow: 'Search Marketing',
-    summary:
-      'Prepare your brand for generative AI answers and zero-click search through clear entity positioning, structured data, and authoritative content architecture.',
-    image:
-      'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Abstract blue and navy digital network representing AI search visibility',
-    problem:
-      'Buyers increasingly ask AI assistants and search overviews to compare providers before visiting a website. Thin, unstructured pages risk becoming invisible in these summaries.',
-    solution:
-      'We strengthen your brand’s machine-readable clarity—combining crisp answer-first content, verifiable citations, clean schema markup, and topical authority across the questions buyers actually ask.',
-    whatsIncluded: [
-      'AI search & answer-engine visibility baseline review',
-      'Entity consistency audit across site and key directories',
-      'Question-led content restructuring for direct answer extraction',
-      'Structured schema reinforcement (FAQ, Product, Service, Author)',
-      'Digital PR & authoritative citation readiness recommendations',
-      'Clear tracking notes for AI referral traffic in analytics',
-    ],
-    deliverables: [
-      'GEO / AEO opportunity assessment report',
-      'Priority query & comparison prompt library',
-      'Content restructuring briefs for core pages',
-      'Structured data specification pack',
-    ],
-    process: [
-      { step: '01', title: 'Prompt & Entity Audit', detail: 'Assess how major answer engines currently describe your category and brand.' },
-      { step: '02', title: 'Architecture & Schema', detail: 'Clarify brand facts, authorship, services, and structured markup.' },
-      { step: '03', title: 'Answer-First Content', detail: 'Publish concise, trustworthy comparisons, guides, and FAQs.' },
-      { step: '04', title: 'Measurement & Refinement', detail: 'Track assisted visits, branded search lift, and evolving answer coverage.' },
-    ],
-    relatedWorkSlugs: ['nordic-cloud-search-architecture'],
-    relatedServiceRefs: [
-      { categorySlug: 'search-marketing', slug: 'technical-seo', label: 'Technical & E-commerce SEO' },
-      { categorySlug: 'data-growth', slug: 'analytics-tracking-cro', label: 'Analytics, Tracking & CRO' },
-    ],
-    faqs: [
-      {
-        question: 'Does GEO/AEO replace traditional SEO?',
-        answer:
-          'No—it builds directly on strong technical SEO, fast site performance, and genuinely helpful content while adding clearer entity and answer formatting.',
-      },
-      {
-        question: 'Can anyone guarantee citations in AI answers?',
-        answer:
-          'No ethical agency guarantees specific AI outputs. We focus on durable fundamentals—clarity, technical accessibility, structured facts, and credible expertise—that steadily improve visibility.',
-      },
-    ],
-  },
-  {
-    slug: 'google-meta-ads',
-    categorySlug: 'paid-media',
-    title: 'Google, Microsoft & Meta Ads',
-    eyebrow: 'Paid Media (PPC)',
-    summary:
-      'Disciplined full-funnel acquisition uniting high-intent search capture with creative-led paid social across Google, Microsoft, Facebook, and Instagram.',
-    image:
-      'https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Digital marketing team reviewing search and paid social campaign strategy',
-    problem:
-      'Rising CPMs and automated campaign defaults punish lazy account structures. Brands often overpay for branded clicks, duplicate conversions, or irrelevant audiences without noticing.',
-    solution:
-      'We rebuild paid accounts around clear commercial signals—segmenting high-intent search, governing shopping feeds, running disciplined Meta creative tests, and reporting honestly against net goals.',
-    whatsIncluded: [
-      'Account structure, bidding, and wasted-spend audit',
-      'Google & Microsoft Search, Shopping, and brand defence',
-      'Meta prospecting, creative testing, and remarketing campaigns',
-      'Negative keyword hygiene and placement quality reviews',
-      'Direct coordination with ad creative and landing page teams',
-      'Clean server-side/enhanced conversion signal validation',
-    ],
-    deliverables: [
-      '90-day acquisition & testing roadmap',
-      'Weekly account optimisation log',
-      'Monthly creative feedback brief',
-      'Transparent live spend & outcome dashboard',
-    ],
-    process: [
-      { step: '01', title: 'Audit & Signal Check', detail: 'Verify conversion tracking accuracy and diagnose spend leakage.' },
-      { step: '02', title: 'Rebuild & Creative Prep', detail: 'Launch clean campaign architecture paired with tested ad assets.' },
-      { step: '03', title: 'Active Optimisation', detail: 'Weekly pacing, query filtering, and creative iteration cycles.' },
-      { step: '04', title: 'Controlled Scaling', detail: 'Expand budget strictly into profitable, validated demand pools.' },
-    ],
-    relatedWorkSlugs: ['solis-audio-campaign-system', 'nordic-cloud-search-architecture'],
-    relatedServiceRefs: [
-      { categorySlug: 'creative-design', slug: 'ad-social-creatives', label: 'Performance Ad & Social Creatives' },
-      { categorySlug: 'data-growth', slug: 'analytics-tracking-cro', label: 'Analytics, Tracking & CRO' },
-    ],
-    faqs: [
-      {
-        question: 'Why manage Google, Microsoft, and Meta together?',
-        answer:
-          'Social creates demand while search captures it. Managing both in one team aligns messaging, budgets, frequency, and true incremental reporting.',
-      },
-      {
-        question: 'Do you require long lock-in contracts?',
-        answer:
-          'Our engagement terms are structured clearly during proposal stage with transparent deliverables and review milestones.',
-      },
-    ],
-  },
-  {
-    slug: 'social-media-management',
-    categorySlug: 'social-content',
-    title: 'Social Media Management & Campaigns',
-    eyebrow: 'Social and Content',
-    summary:
-      'Editorial content systems, short-form publishing, community care, and campaign storytelling built to grow brand credibility and engaged audiences.',
-    image:
-      'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Creative social strategy team planning monthly editorial campaigns',
-    problem:
-      'Inconsistent posting, generic templates, and disconnected brand tone erode credibility—making potential buyers question whether a company is active and trustworthy.',
-    solution:
-      'We act as your dedicated editorial desk: planning purposeful monthly content pillars, coordinating shoots and design, publishing cleanly, responding thoughtfully, and reporting what actually resonates.',
-    whatsIncluded: [
-      'Channel strategy across Instagram, LinkedIn, TikTok, or YouTube Shorts',
-      'Monthly editorial calendar with visual & copy approvals',
-      'Post formatting, hashtag/caption craft, and scheduling',
-      'Community management playbook and enquiry routing',
-      'Campaign launch coordination with paid social and creators',
-      'Monthly insight digest highlighting audience takeaways',
-    ],
-    deliverables: [
-      'Social playbook & content pillar matrix',
-      'Pre-approved monthly publishing calendar',
-      'Designed post/carousel/reel assets (when scoped with Studio)',
-      'Monthly performance & next-month action summary',
-    ],
-    process: [
-      { step: '01', title: 'Voice & Pillar Alignment', detail: 'Define themes, cadence, visual look, and community tone.' },
-      { step: '02', title: 'Monthly Production Sprint', detail: 'Write, design, or shoot a full month of cohesive content ahead of schedule.' },
-      { step: '03', title: 'Approval & Publishing', detail: 'Streamlined review cycle followed by consistent scheduling and care.' },
-      { step: '04', title: 'Review & Refine', detail: 'Use saves, shares, watch time, and traffic to sharpen next month’s slate.' },
-    ],
-    relatedWorkSlugs: ['atelier-roast-editorial-suite'],
-    relatedServiceRefs: [
-      { categorySlug: 'photography-video', slug: 'brand-films-reels', label: 'Brand Films & Short-Form Reels' },
-      { categorySlug: 'creative-design', slug: 'ad-social-creatives', label: 'Performance Ad & Social Creatives' },
-    ],
-    faqs: [
-      {
-        question: 'Can we review and approve posts before anything goes live?',
-        answer:
-          'Yes. Nothing publishes without passing through your agreed sign-off schedule.',
-      },
-      {
-        question: 'Do you also run LinkedIn executive or company presence?',
-        answer:
-          'Yes. For B2B brands, we tailor LinkedIn calendars around industry point-of-view content, case notes, and clear commercial positioning.',
-      },
-    ],
-  },
-  {
-    slug: 'analytics-tracking-cro',
-    categorySlug: 'data-growth',
-    title: 'Analytics, Tracking & CRO',
-    eyebrow: 'Data and Growth',
-    summary:
-      'Trustworthy measurement setups, clear executive dashboards, and structured conversion rate optimisation so every marketing dollar compounds further.',
-    image:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Clean data analytics dashboard monitoring conversion funnel steps',
-    problem:
-      'Broken tracking triggers, duplicate form events, and leaky landing pages cause teams to misallocate budget and leave ready-to-buy visitors unconverted.',
-    solution:
-      'We clean up your data foundation first, build concise decision dashboards, and execute disciplined hypothesis-led UX and landing page tests to improve conversion efficiency.',
-    whatsIncluded: [
-      'Full GA4, GTM, pixel, and CRM tracking audit',
-      'Event taxonomy design and enhanced/server-side setup guidance',
-      'Executive Looker Studio or custom reporting dashboards',
-      'Funnel drop-off, session recording, and UX friction analysis',
-      'Prioritised CRO testing backlog (copy, hierarchy, forms, mobile)',
-      'Clear post-test readouts and rollout documentation',
-    ],
-    deliverables: [
-      'Verified measurement plan & QA sign-off sheet',
-      'Live multi-channel executive dashboard',
-      'Quarterly CRO audit & hypothesis backlog',
-      'Test result summaries with next-step recommendations',
-    ],
-    process: [
-      { step: '01', title: 'Tracking Audit', detail: 'Find gaps, duplicates, attribution blind spots, and consent issues.' },
-      { step: '02', title: 'Instrumentation & QA', detail: 'Cleanly implement events, UTM standards, and dashboard pipelines.' },
-      { step: '03', title: 'Funnel Diagnosis', detail: 'Combine quantitative metrics with qualitative UX inspection.' },
-      { step: '04', title: 'Test & Scale', detail: 'Run focused landing page and flow experiments, rolling out verified wins.' },
-    ],
-    relatedWorkSlugs: ['nordic-cloud-search-architecture'],
-    relatedServiceRefs: [
-      { categorySlug: 'paid-media', slug: 'google-meta-ads', label: 'Google, Microsoft & Meta Ads' },
-      { categorySlug: 'search-marketing', slug: 'technical-seo', label: 'Technical & E-commerce SEO' },
-    ],
-    faqs: [
-      {
-        question: 'Can this be engaged as a standalone project before a retainer?',
-        answer:
-          'Yes. Many clients begin with a focused tracking and dashboard sprint so leadership gains immediate clarity before committing to ongoing growth work.',
-      },
-      {
-        question: 'How do you choose what to test first in CRO?',
-        answer:
-          'We score hypotheses by traffic volume, commercial impact, confidence of evidence, and implementation effort—prioritising high-intent pages first.',
+        question: 'Do we keep ownership of AWS, Vercel, Hostinger, or domain accounts?',
+        answer: 'Always. All infrastructure and domain accounts remain strictly in your company’s name.',
       },
     ],
   },
@@ -916,11 +500,9 @@ export function getCategoryBySlug(slug) {
 }
 
 export function getServiceBySlugs(categorySlug, serviceSlug) {
-  return priorityServices.find(
-    (srv) => srv.categorySlug === categorySlug && srv.slug === serviceSlug
-  );
-}
-
-export function getPriorityServicesForCategory(categorySlug) {
-  return priorityServices.filter((srv) => srv.categorySlug === categorySlug);
+  const category = getCategoryBySlug(categorySlug);
+  if (!category) return null;
+  const service = category.services.find((s) => s.slug === serviceSlug);
+  if (!service) return null;
+  return { ...service, category };
 }

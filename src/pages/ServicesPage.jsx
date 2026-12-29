@@ -8,7 +8,7 @@ import { RevealOnScroll } from '../components/ui/RevealOnScroll';
 export function ServicesPage() {
   return (
     <>
-      <section className="border-b border-line bg-surface py-14 sm:py-18 lg:py-20">
+      <section className="border-b border-line bg-surface py-14 sm:py-20">
         <div className="container-site">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Services' }]} />
           <div className="max-w-3xl space-y-4">
@@ -16,10 +16,10 @@ export function ServicesPage() {
               Services Overview
             </p>
             <h1 className="font-display text-4xl font-extrabold leading-[1.1] text-navy sm:text-5xl">
-              Six integrated capabilities designed to grow your brand.
+              Five integrated categories covering build, AI, growth, and cloud.
             </h1>
             <p className="text-base leading-relaxed text-body-slate sm:text-lg">
-              Choose a standalone discipline or combine studio production, search, paid media, social, and analytics under one cohesive plan. Every service category below links to its dedicated template page.
+              Engage a focused project or plug in a dedicated Growth Team. Every category and individual service links to its own detailed specification page.
             </p>
           </div>
         </div>
@@ -29,7 +29,7 @@ export function ServicesPage() {
         <div className="container-site">
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {serviceCategories.map((category, idx) => (
-              <RevealOnScroll key={category.slug} delay={idx * 45}>
+              <RevealOnScroll key={category.slug} delay={idx * 40}>
                 <ServiceCard category={category} variant="detailed" />
               </RevealOnScroll>
             ))}
@@ -37,7 +37,7 @@ export function ServicesPage() {
         </div>
       </section>
 
-      <ProcessSteps bgClass="bg-surface" />
+      <ProcessSteps bgClass="bg-surface" showProcessButton />
       <CtaSection />
     </>
   );

@@ -9,10 +9,13 @@ import { Button } from '../ui/Button';
 const initialForm = {
   fullName: '',
   email: '',
+  country: 'India',
+  phoneCode: '+91',
   phone: '',
   company: '',
-  services: [],
+  currency: 'USD ($)',
   budget: '',
+  services: [],
   message: '',
   consent: false,
 };
@@ -23,8 +26,12 @@ export function EnquiryForm({ defaultService = '', compact = false }) {
     services: defaultService ? [defaultService] : [],
   });
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle'); // idle | submitting | success | error
+  const [status, setStatus] = useState('idle');
   const [feedback, setFeedback] = useState(null);
+
+  const budgetOptions =
+    siteConfig.budgetRangesByCurrency[form.currency] ||
+    siteConfig.budgetRangesByCurrency['USD ($)'];
 
   const toggleService = (title) => {
     setForm((prev) => {
@@ -36,35 +43,46 @@ export function EnquiryForm({ defaultService = '', compact = false }) {
           : [...prev.services, title],
       };
     });
-    if (errors.services) {
-      setErrors((prev) => ({ ...prev, services: '' }));
-    }
+    if (errors.services) setErrors((prev) => ({ ...prev, services: '' }));
   };
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
+    if (name === 'country') {
+      const matched = siteConfig.countries.find((c) => c.name === value);
+      setForm((prev) => ({
+        ...prev,
+        country: value,
+        phoneCode: matched ? matched.code : prev.phoneCode,
+        currency: matched ? matched.currency : prev.currency,
+        budget: '',
+      }));
+      return;
+    }
+    if (name === 'currency') {
+      setForm((prev) => ({ ...prev, currency: value, budget: '' }));
+      return;
+    }
     setForm((prev) => ({
       ...prev,
       [name]: type === 'checkbox' ? checked : value,
     }));
-    if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: '' }));
-    }
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
   };
 
   const validate = () => {
     const next = {};
     if (!form.fullName.trim()) next.fullName = 'Please enter your full name.';
     if (!form.email.trim()) {
-      next.email = 'Please enter your email address.';
+      next.email = 'Please enter your business email.';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
       next.email = 'Please enter a valid email address.';
     }
-    if (!form.message.trim() || form.message.trim().length < 10) {
-      next.message = 'Please share a brief note about your project (at least 10 characters).';
-    }
     if (!form.services.length) {
       next.services = 'Please select at least one service category.';
+    }
+    if (!form.message.trim() || form.message.trim().length < 10) {
+      next.message = 'Please describe your project requirements (at least 10 characters).';
     }
     if (!form.consent) {
       next.consent = 'Please confirm consent so we can respond to your enquiry.';
@@ -79,8 +97,8 @@ export function EnquiryForm({ defaultService = '', compact = false }) {
       setErrors(validationErrors);
       setStatus('error');
       setFeedback({
-        title: 'Please review the highlighted fields.',
-        detail: 'A few required details are missing or need correction before sending.',
+        title: 'Please check the highlighted fields.',
+        detail: 'A few required details need attention before sending.',
       });
       return;
     }
@@ -90,10 +108,13 @@ export function EnquiryForm({ defaultService = '', compact = false }) {
     setFeedback(null);
 
     try {
-      const result = await submitEnquiry(form);
+      const result = await submitEnquiry({
+        ...form,
+        fullPhone: `${form.phoneCode} ${form.phone}`.trim(),
+      });
       setStatus('success');
       setFeedback({
-        title: 'Enquiry received (frontend demo).',
+        title: result.mode === 'demo' ? 'Enquiry validated (Demo Mode).' : 'Enquiry sent successfully.',
         detail: `Reference: ${result.referenceId}. ${result.message}`,
       });
       setForm({
@@ -103,14 +124,14 @@ export function EnquiryForm({ defaultService = '', compact = false }) {
     } catch (err) {
       setStatus('error');
       setFeedback({
-        title: 'Could not submit right now.',
+        title: 'Submission could not be completed.',
         detail: err.message || 'Please try again shortly.',
       });
     }
   };
 
   const inputBase = (hasError) =>
-    `w-full rounded-xl border bg-white px-4 py-3 text-sm text-navy placeholder:text-muted transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 ${
+    `w-full rounded-xl border bg-white px-4 py-3 text-sm text-ink placeholder:text-muted transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 ${
       hasError ? 'border-red-400' : 'border-line'
     }`;
 
@@ -165,50 +186,72 @@ export function EnquiryForm({ defaultService = '', compact = false }) {
             id="fullName"
             name="fullName"
             type="text"
-            autoComplete="name"
             value={form.fullName}
             onChange={handleChange}
             placeholder="Your full name"
             className={inputBase(errors.fullName)}
           />
-          {errors.fullName && (
-            <p className="mt-1.5 text-xs text-red-600">{errors.fullName}</p>
-          )}
+          {errors.fullName && <p className="mt-1.5 text-xs text-red-600">{errors.fullName}</p>}
         </div>
 
         <div>
           <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-navy">
-            Email <span className="text-brand">*</span>
+            Business email <span className="text-brand">*</span>
           </label>
           <input
             id="email"
             name="email"
             type="email"
-            autoComplete="email"
             value={form.email}
             onChange={handleChange}
             placeholder="you@company.com"
             className={inputBase(errors.email)}
           />
-          {errors.email && (
-            <p className="mt-1.5 text-xs text-red-600">{errors.email}</p>
-          )}
+          {errors.email && <p className="mt-1.5 text-xs text-red-600">{errors.email}</p>}
+        </div>
+
+        <div>
+          <label htmlFor="country" className="mb-1.5 block text-sm font-medium text-navy">
+            Country
+          </label>
+          <select
+            id="country"
+            name="country"
+            value={form.country}
+            onChange={handleChange}
+            className={inputBase(false)}
+          >
+            {siteConfig.countries.map((c) => (
+              <option key={c.name} value={c.name}>
+                {c.name} ({c.code})
+              </option>
+            ))}
+          </select>
         </div>
 
         <div>
           <label htmlFor="phone" className="mb-1.5 block text-sm font-medium text-navy">
-            Phone number
+            Phone / WhatsApp
           </label>
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            value={form.phone}
-            onChange={handleChange}
-            placeholder="+44 20 0000 0000"
-            className={inputBase(false)}
-          />
+          <div className="flex gap-2">
+            <input
+              aria-label="Country dial code"
+              name="phoneCode"
+              type="text"
+              value={form.phoneCode}
+              onChange={handleChange}
+              className="w-20 shrink-0 rounded-xl border border-line bg-surface px-3 py-3 text-center text-sm font-medium text-navy focus:border-brand focus:outline-none"
+            />
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              value={form.phone}
+              onChange={handleChange}
+              placeholder="Phone number"
+              className={inputBase(false)}
+            />
+          </div>
         </div>
 
         <div>
@@ -219,19 +262,37 @@ export function EnquiryForm({ defaultService = '', compact = false }) {
             id="company"
             name="company"
             type="text"
-            autoComplete="organization"
             value={form.company}
             onChange={handleChange}
             placeholder="Company or brand name"
             className={inputBase(false)}
           />
         </div>
+
+        <div>
+          <label htmlFor="currency" className="mb-1.5 block text-sm font-medium text-navy">
+            Preferred currency
+          </label>
+          <select
+            id="currency"
+            name="currency"
+            value={form.currency}
+            onChange={handleChange}
+            className={inputBase(false)}
+          >
+            {siteConfig.currencies.map((cur) => (
+              <option key={cur} value={cur}>
+                {cur}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
-      {/* Services Wanted */}
+      {/* Exact 5 Service Categories */}
       <fieldset className="mt-6">
         <legend className="mb-2.5 block text-sm font-medium text-navy">
-          Services wanted <span className="text-brand">*</span>
+          Service categories <span className="text-brand">*</span>
         </legend>
         <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {serviceCategories.map((cat) => {
@@ -256,15 +317,12 @@ export function EnquiryForm({ defaultService = '', compact = false }) {
             );
           })}
         </div>
-        {errors.services && (
-          <p className="mt-1.5 text-xs text-red-600">{errors.services}</p>
-        )}
+        {errors.services && <p className="mt-1.5 text-xs text-red-600">{errors.services}</p>}
       </fieldset>
 
-      {/* Budget Range */}
       <div className="mt-6">
         <label htmlFor="budget" className="mb-1.5 block text-sm font-medium text-navy">
-          Budget range
+          Indicative budget ({form.currency})
         </label>
         <select
           id="budget"
@@ -274,7 +332,7 @@ export function EnquiryForm({ defaultService = '', compact = false }) {
           className={inputBase(false)}
         >
           <option value="">Select an indicative range</option>
-          {siteConfig.budgetRanges.map((range) => (
+          {budgetOptions.map((range) => (
             <option key={range} value={range}>
               {range}
             </option>
@@ -282,10 +340,9 @@ export function EnquiryForm({ defaultService = '', compact = false }) {
         </select>
       </div>
 
-      {/* Message */}
       <div className="mt-6">
         <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-navy">
-          Message <span className="text-brand">*</span>
+          Project requirements <span className="text-brand">*</span>
         </label>
         <textarea
           id="message"
@@ -293,15 +350,12 @@ export function EnquiryForm({ defaultService = '', compact = false }) {
           rows={compact ? 4 : 5}
           value={form.message}
           onChange={handleChange}
-          placeholder="Tell us about your goals, timeline, and the channels or shoot deliverables you need."
+          placeholder="Tell us what you are building, key integrations, target markets, and preferred timeline."
           className={inputBase(errors.message)}
         />
-        {errors.message && (
-          <p className="mt-1.5 text-xs text-red-600">{errors.message}</p>
-        )}
+        {errors.message && <p className="mt-1.5 text-xs text-red-600">{errors.message}</p>}
       </div>
 
-      {/* Consent */}
       <div className="mt-5">
         <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-body-slate sm:text-sm">
           <input
@@ -313,39 +367,32 @@ export function EnquiryForm({ defaultService = '', compact = false }) {
             className="mt-0.5 h-4 w-4 shrink-0 rounded border-line text-brand focus:ring-brand"
           />
           <span>
-            I consent to {siteConfig.brandName} storing and reviewing this enquiry to respond to my request, in line with the{' '}
+            I agree to {siteConfig.brandName} processing this enquiry to respond to my request, per the{' '}
             <Link to="/privacy" className="font-medium text-brand underline hover:text-brand-hover">
               Privacy Policy
             </Link>
             . <span className="text-brand">*</span>
           </span>
         </label>
-        {errors.consent && (
-          <p className="mt-1.5 text-xs text-red-600">{errors.consent}</p>
-        )}
+        {errors.consent && <p className="mt-1.5 text-xs text-red-600">{errors.consent}</p>}
       </div>
 
       <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Button
-          type="submit"
-          size="lg"
-          disabled={status === 'submitting'}
-          className="w-full sm:w-auto"
-        >
+        <Button type="submit" size="lg" disabled={status === 'submitting'} className="w-full sm:w-auto">
           {status === 'submitting' ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              Sending enquiry...
+              Sending…
             </>
           ) : (
             <>
-              Send Enquiry
+              Submit Enquiry
               <Send className="h-4 w-4" aria-hidden="true" />
             </>
           )}
         </Button>
         <p className="text-xs text-muted">
-          Frontend preview only — ready for Node.js/Express API hookup.
+          Frontend demo mode until <code className="font-mono">VITE_API_BASE_URL</code> is connected.
         </p>
       </div>
     </form>

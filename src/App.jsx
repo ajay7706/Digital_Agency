@@ -1,24 +1,25 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Layout } from './components/layout/Layout';
 import { HomePage } from './pages/HomePage';
 import { ServicesPage } from './pages/ServicesPage';
 import { ServiceCategoryPage } from './pages/ServiceCategoryPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
+import { IndustriesPage } from './pages/IndustriesPage';
+import { IndustryDetailPage } from './pages/IndustryDetailPage';
+import { ProcessPage } from './pages/ProcessPage';
 import { WorkPage } from './pages/WorkPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
+import { BookCallPage } from './pages/BookCallPage';
 import { InsightsPage } from './pages/InsightsPage';
 import { ArticlePage } from './pages/ArticlePage';
 import { LegalPage } from './pages/LegalPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
-// Code-split heavier secondary routes (CaseStudyPage bundles Recharts)
+// Lazy-load CaseStudyPage (bundles Recharts) for fast initial page weight
 const CaseStudyPage = lazy(() =>
   import('./pages/CaseStudyPage').then((mod) => ({ default: mod.CaseStudyPage }))
-);
-const PortfolioPage = lazy(() =>
-  import('./pages/PortfolioPage').then((mod) => ({ default: mod.PortfolioPage }))
 );
 
 function RouteFallback() {
@@ -37,7 +38,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
 
-            {/* Services Overview, 6 Categories & Priority Service Detail Pages */}
+            {/* Services Overview, 5 Categories (A–E) & Individual Service Detail Pages */}
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/services/:categorySlug" element={<ServiceCategoryPage />} />
             <Route
@@ -45,18 +46,24 @@ export default function App() {
               element={<ServiceDetailPage />}
             />
 
-            {/* Work & Case Studies */}
+            {/* Industries (9 core sectors) */}
+            <Route path="/industries" element={<IndustriesPage />} />
+            <Route path="/industries/:industrySlug" element={<IndustryDetailPage />} />
+
+            {/* Dedicated 7-Stage Process Page */}
+            <Route path="/process" element={<ProcessPage />} />
+
+            {/* Our Work & Case Studies (alias old /portfolio cleanly to /work) */}
             <Route path="/work" element={<WorkPage />} />
             <Route path="/work/:slug" element={<CaseStudyPage />} />
+            <Route path="/portfolio" element={<Navigate to="/work" replace />} />
 
-            {/* Photography & Video Portfolio */}
-            <Route path="/portfolio" element={<PortfolioPage />} />
-
-            {/* About & Team */}
-            <Route path="/about" element={<AboutPage />} />
-
-            {/* Contact & Booking */}
+            {/* Booking & Contact */}
+            <Route path="/book-a-call" element={<BookCallPage />} />
             <Route path="/contact" element={<ContactPage />} />
+
+            {/* About Us */}
+            <Route path="/about" element={<AboutPage />} />
 
             {/* Insights / Blog */}
             <Route path="/insights" element={<InsightsPage />} />

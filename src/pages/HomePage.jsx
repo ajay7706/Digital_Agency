@@ -1,347 +1,456 @@
-import { useState, useEffect } from 'react';
-import { ArrowRight, Play, X, Film } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, CheckCircle2, Globe2, ShieldCheck, Layers } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
-import { serviceCategories } from '../data/servicesData';
-import { workProjects } from '../data/workData';
-import { articles } from '../data/insightsData';
+import { serviceCategories, getCategoryBySlug } from '../data/servicesData';
+import { industries } from '../data/industriesData';
+import { workProjects, workCategories } from '../data/workData';
 import { Button } from '../components/ui/Button';
-import { SectionHeading } from '../components/ui/SectionHeading';
 import { Badge } from '../components/ui/Badge';
+import { SectionHeading } from '../components/ui/SectionHeading';
+import { ServiceIcon } from '../components/ui/ServiceIcon';
+import { FaqAccordion } from '../components/ui/FaqAccordion';
 import { RevealOnScroll } from '../components/ui/RevealOnScroll';
 import { ServiceCard } from '../components/cards/ServiceCard';
 import { ProjectCard } from '../components/cards/ProjectCard';
-import { ArticleCard } from '../components/cards/ArticleCard';
 import { TestimonialCard } from '../components/cards/TestimonialCard';
 import { ProcessSteps } from '../components/sections/ProcessSteps';
-import { EnquiryForm } from '../components/sections/EnquiryForm';
-
-const placeholderMetrics = [
-  {
-    value: '[Metric 01]',
-    label: 'Verified ROAS Placeholder',
-    note: 'Replace with audited client data',
-  },
-  {
-    value: '[Metric 02]',
-    label: 'Organic Pipeline Placeholder',
-    note: 'Populate post-case-study approval',
-  },
-  {
-    value: '[Metric 03]',
-    label: 'Campaign Assets Produced',
-    note: 'Annual photo & video deliverable count',
-  },
-  {
-    value: '[Metric 04]',
-    label: 'Client Retention Placeholder',
-    note: 'Update once live figures are approved',
-  },
-];
+import { CtaSection } from '../components/sections/CtaSection';
 
 const placeholderTestimonials = [
   {
     quote:
-      'Placeholder client quote highlighting how uniting studio production with search and paid media streamlined execution and clarified reporting. Replace with an approved testimonial prior to launch.',
+      'Placeholder client quote illustrating how unified development, analytics, and performance marketing streamlined execution across regions. Replace with a verified client review before launch.',
     author: '[Client Name — Placeholder]',
-    role: '[Role, Company Name]',
+    role: '[Role, Company — Country]',
   },
   {
     quote:
-      'Placeholder client quote describing creative quality, campaign responsiveness, and transparent analytics communication. Replace with a verified customer quote before going live.',
+      'Placeholder client quote reflecting reliability, clean code delivery, transparent sprint communication, and ongoing cloud support. Replace with an approved testimonial.',
     author: '[Client Name — Placeholder]',
-    role: '[Role, Company Name]',
+    role: '[Role, Company — Country]',
   },
   {
     quote:
-      'Placeholder client quote reflecting partnership experience across photography, brand design, and growth consulting. Replace with approved client feedback before publication.',
+      'Placeholder client quote describing how an embedded Growth Team accelerated product iterations, SEO, and paid acquisition. Replace with a genuine customer quote.',
     author: '[Client Name — Placeholder]',
-    role: '[Role, Company Name]',
+    role: '[Role, Company — Country]',
   },
 ];
 
 export function HomePage() {
-  const [showreelOpen, setShowreelOpen] = useState(false);
+  const [workFilter, setWorkFilter] = useState('All');
 
-  useEffect(() => {
-    function onKey(e) {
-      if (e.key === 'Escape') setShowreelOpen(false);
-    }
-    if (showreelOpen) {
-      document.addEventListener('keydown', onKey);
-    }
-    return () => document.removeEventListener('keydown', onKey);
-  }, [showreelOpen]);
+  const growthTeamsCategory = getCategoryBySlug('growth-teams');
+  const growthTeams = growthTeamsCategory ? growthTeamsCategory.services : [];
+
+  const filteredWork = useMemo(() => {
+    if (workFilter === 'All') return workProjects.slice(0, 6);
+    return workProjects.filter((item) => item.category === workFilter);
+  }, [workFilter]);
+
+  const caseStudyHighlights = workProjects.slice(0, 3);
 
   return (
     <>
-      {/* 2–6. Hero Section & Showreel Visual */}
-      <section className="bg-white pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
+      {/* SECTION 1: HERO */}
+      <section className="border-b border-line bg-white pt-14 pb-16 sm:pt-18 sm:pb-20 lg:pt-24 lg:pb-24">
         <div className="container-site">
-          <div className="mx-auto max-w-4xl text-center">
-            <Badge tone="blue" className="mb-6">
-              Integrated Creative &amp; Digital Performance Agency
-            </Badge>
-            <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-navy sm:text-5xl lg:text-6xl">
-              {siteConfig.headline}
-            </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-body-slate sm:text-xl">
-              {siteConfig.subheadline}
-            </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Button to={siteConfig.primaryCta.to} size="lg" className="w-full sm:w-auto">
-                {siteConfig.primaryCta.label}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-              <Button
-                to={siteConfig.secondaryCta.to}
-                variant="secondary"
-                size="lg"
-                className="w-full sm:w-auto"
-              >
-                {siteConfig.secondaryCta.label}
-              </Button>
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7 space-y-6">
+              <Badge tone="blue">
+                <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />
+                Serving India · USA · UK · Canada · Australia · UAE
+              </Badge>
+              <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-navy sm:text-5xl lg:text-[3.4rem]">
+                {siteConfig.headline}
+              </h1>
+              <p className="max-w-2xl text-base leading-relaxed text-body-slate sm:text-lg">
+                {siteConfig.subheadline}
+              </p>
+
+              <div className="flex flex-col gap-3 pt-1 sm:flex-row">
+                <Button to={siteConfig.primaryCta.to} size="lg">
+                  {siteConfig.primaryCta.label}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Button>
+                <Button to={siteConfig.secondaryCta.to} variant="secondary" size="lg">
+                  {siteConfig.secondaryCta.label}
+                </Button>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 border-t border-line pt-6 sm:grid-cols-3 text-xs font-medium text-ink">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                  <span>Full-Stack Web &amp; Mobile</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                  <span>Data, AI &amp; Automation</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                  <span>Dedicated Growth Teams</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Clean Architectural Visual Panel */}
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_24px_56px_-28px_rgba(20,36,58,0.22)]">
+                <img
+                  src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80"
+                  alt="Digital technology and growth engineering team collaborating on modern web solutions"
+                  loading="eager"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+                <div className="grid grid-cols-2 divide-x divide-line border-t border-line bg-white">
+                  <div className="p-5">
+                    <div className="flex items-center gap-2 text-brand">
+                      <Layers className="h-4 w-4" aria-hidden="true" />
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em]">
+                        Delivery Model
+                      </span>
+                    </div>
+                    <p className="mt-1.5 font-display text-sm font-bold text-navy">
+                      5 Core Capabilities
+                    </p>
+                    <p className="text-xs text-muted">Projects &amp; Growth Pods</p>
+                  </div>
+                  <div className="p-5">
+                    <div className="flex items-center gap-2 text-brand">
+                      <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em]">
+                        Global Standard
+                      </span>
+                    </div>
+                    <p className="mt-1.5 font-display text-sm font-bold text-navy">
+                      7-Step Process
+                    </p>
+                    <p className="text-xs text-muted">QA, Cloud &amp; SLA Support</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Large Hero Showreel / Studio Image */}
-          <div className="mt-12 sm:mt-14 lg:mt-16">
-            <button
-              type="button"
-              onClick={() => setShowreelOpen(true)}
-              aria-label="Play agency showreel preview"
-              className="group relative block w-full overflow-hidden rounded-3xl border border-line bg-navy text-left shadow-[0_24px_60px_-30px_rgba(15,23,42,0.28)]"
-            >
-              <div className="aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1800&q=80"
-                  alt="Modern creative agency studio production set representing our showreel"
-                  loading="eager"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-navy/75 via-navy/25 to-transparent" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-white text-navy shadow-lg transition-transform duration-300 group-hover:scale-105">
-                  <Play className="ml-1 h-6 w-6 sm:h-7 sm:w-7 fill-navy" aria-hidden="true" />
-                </span>
-              </div>
-              <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-end justify-between gap-3 sm:bottom-6 sm:left-8 sm:right-8">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-blue-300">
-                    Agency Showreel Placeholder
-                  </p>
-                  <p className="mt-1 font-display text-base font-bold text-white sm:text-xl">
-                    Studio Craft Meets Measurable Digital Execution
-                  </p>
+      {/* SECTION 2: TECHNOLOGIES & PLATFORMS */}
+      <section className="border-b border-line bg-surface py-12 sm:py-14">
+        <div className="container-site">
+          <div className="flex flex-col items-center gap-6 text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+              Technologies &amp; Platforms We Build With
+            </p>
+            <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9">
+              {siteConfig.technologies.map((tech) => (
+                <div
+                  key={tech.name}
+                  className="flex flex-col items-center justify-center rounded-xl border border-line bg-white px-3 py-3.5 text-center transition-colors hover:border-brand/40"
+                >
+                  <span className="font-display text-sm font-bold text-navy">
+                    {tech.name}
+                  </span>
+                  <span className="mt-0.5 text-[10px] font-medium text-muted">
+                    {tech.category}
+                  </span>
                 </div>
-                <span className="rounded-full border border-white/25 bg-navy/60 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
-                  Preview Showreel
-                </span>
-              </div>
-            </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 7. Six Service Category Cards */}
-      <section className="section-padding border-t border-line bg-surface">
-        <div className="container-site">
-          <SectionHeading
-            eyebrow="Our Capabilities"
-            title="Six core disciplines. One accountable team."
-            description="Every capability required to capture attention, convert demand, and prove commercial return—working from a single strategy."
-            action={
-              <Button to="/services" variant="secondary">
-                All Services Overview
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-            }
-          />
-
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {serviceCategories.map((cat, idx) => (
-              <RevealOnScroll key={cat.slug} delay={idx * 40}>
-                <ServiceCard category={cat} variant="compact" />
-              </RevealOnScroll>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Featured Work and Projects */}
-      <section className="section-padding border-t border-line bg-white">
-        <div className="container-site">
-          <SectionHeading
-            eyebrow="Selected Work"
-            title="Featured projects &amp; concept demonstrations."
-            description="Demonstration engagements below are clearly labelled Concept Work until approved client case studies are published."
-            action={
-              <Button to="/work" variant="secondary">
-                View All Work
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-            }
-          />
-
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {workProjects.map((project, idx) => (
-              <RevealOnScroll key={project.slug} delay={idx * 50}>
-                <ProjectCard project={project} />
-              </RevealOnScroll>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 9. How We Work — Discover, Strategise, Create, Grow */}
-      <ProcessSteps bgClass="bg-surface" />
-
-      {/* 10. Results and Testimonials (Strictly Labelled Placeholders) */}
+      {/* SECTION 3: OUR SERVICES (Exact 5 Major Categories) */}
       <section className="section-padding bg-white">
         <div className="container-site">
           <SectionHeading
-            eyebrow="Results &amp; Testimonials"
-            title="Proof frameworks ready for verified client outcomes."
-            description="We do not invent metrics or testimonials. The layout below holds clearly labelled placeholders ready for approved client figures and quotes."
-            align="center"
-          />
-
-          {/* Results Placeholder Bar */}
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {placeholderMetrics.map((item) => (
-              <div
-                key={item.label}
-                className="rounded-2xl border border-line bg-surface p-6 text-center"
-              >
-                <p className="font-display text-2xl font-bold text-navy sm:text-3xl">
-                  {item.value}
-                </p>
-                <p className="mt-2 text-sm font-semibold text-navy">{item.label}</p>
-                <p className="mt-1 text-xs text-muted">{item.note}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Testimonials Placeholder Grid */}
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {placeholderTestimonials.map((item, idx) => (
-              <RevealOnScroll key={idx} delay={idx * 50}>
-                <TestimonialCard
-                  quote={item.quote}
-                  author={item.author}
-                  role={item.role}
-                />
-              </RevealOnScroll>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 11. Latest Articles from Insights */}
-      <section className="section-padding border-t border-line bg-surface">
-        <div className="container-site">
-          <SectionHeading
-            eyebrow="Insights"
-            title="Practical perspectives on creative, search, and growth."
-            description="Field notes written for marketing leaders uniting brand craft with measurable digital acquisition."
+            eyebrow="Our Services"
+            title="Five integrated service pillars built for modern businesses."
+            description="Every technical, analytical, marketing, and operational capability needed to launch, automate, protect, and scale digital growth."
             action={
-              <Button to="/insights" variant="secondary">
-                All Articles
+              <Button to="/services" variant="secondary">
+                Explore All Services
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
             }
           />
 
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {articles.slice(0, 3).map((article, idx) => (
-              <RevealOnScroll key={article.slug} delay={idx * 45}>
-                <ArticleCard article={article} />
+            {serviceCategories.map((cat, idx) => (
+              <RevealOnScroll key={cat.slug} delay={idx * 40}>
+                <ServiceCard category={cat} variant="compact" />
+              </RevealOnScroll>
+            ))}
+
+            {/* 6th grid slot keeps the 3x2 grid symmetrical and drives directly to consultation */}
+            <div className="flex h-full flex-col justify-between rounded-2xl bg-navy p-7 text-white">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">
+                  Custom Roadmap
+                </p>
+                <h3 className="mt-3 font-display text-2xl font-bold text-white">
+                  Not sure which mix fits your stage?
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                  Book a 15- or 30-minute consultation to map the right blend of development, AI automation, marketing, or dedicated support.
+                </p>
+              </div>
+              <div className="pt-7">
+                <Button to="/book-a-call" variant="primary" className="w-full">
+                  Book a Call
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4: OUR GROWTH TEAMS */}
+      <section className="section-padding border-y border-line bg-surface">
+        <div className="container-site">
+          <SectionHeading
+            eyebrow="Our Growth Teams"
+            title="Dedicated execution pods without slow full-time hiring."
+            description="Embedded cross-functional teams operating in weekly sprints across strategy, engineering, marketing, analytics, and AI operations."
+            action={
+              <Button to="/services/growth-teams" variant="secondary">
+                Explore Growth Teams
+              </Button>
+            }
+          />
+
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {growthTeams.map((team, idx) => (
+              <RevealOnScroll key={team.slug} delay={idx * 45}>
+                <Link
+                  to={`/services/growth-teams/${team.slug}`}
+                  className="card-surface-hover group flex h-full flex-col p-6"
+                >
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand font-display text-xs font-bold">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="mt-5 font-display text-lg font-bold text-navy group-hover:text-brand transition-colors">
+                    {team.name}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-body-slate">
+                    {team.summary}
+                  </p>
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-xs font-semibold text-brand">
+                    View Team Scope
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </span>
+                </Link>
               </RevealOnScroll>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 12. Enquiry Form */}
-      <section id="enquiry" className="section-padding border-t border-line bg-white">
+      {/* SECTION 5: INDUSTRIES WE SERVE */}
+      <section className="section-padding bg-white">
         <div className="container-site">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-            <div className="lg:col-span-5 space-y-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">
-                Start Your Project
-              </p>
-              <h2 className="font-display text-3xl font-bold leading-tight text-navy sm:text-4xl">
-                Tell us what you are building next.
-              </h2>
-              <p className="text-base leading-relaxed text-body-slate">
-                Share the disciplines you need—from a studio product shoot to full-funnel paid media, SEO, or analytics—and our team will respond with clear next steps.
-              </p>
-              <div className="space-y-3 rounded-2xl border border-line bg-surface p-6 text-sm text-body-slate">
-                <p className="font-display font-semibold text-navy">
-                  What happens after you submit?
-                </p>
-                <ul className="space-y-2">
-                  <li className="flex items-start gap-2.5">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-                    <span>A senior strategist reviews your brief and selected services.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-                    <span>We schedule a focused consultation call to confirm scope and goals.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-                    <span>You receive a structured proposal covering deliverables, timeline, and KPIs.</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
+          <SectionHeading
+            eyebrow="Industries We Serve"
+            title="Digital solutions tailored to sector realities."
+            description="From healthcare compliance and SaaS activation to global manufacturing portals and retail conversion."
+            action={
+              <Button to="/industries" variant="secondary">
+                All 9 Industries
+              </Button>
+            }
+          />
 
-            <div className="lg:col-span-7">
-              <EnquiryForm compact />
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {industries.map((ind) => (
+              <Link
+                key={ind.slug}
+                to={`/industries/${ind.slug}`}
+                className="card-surface-hover group flex items-start gap-4 p-5 sm:p-6"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white">
+                  <ServiceIcon name={ind.icon} className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="font-display text-base font-bold text-navy group-hover:text-brand transition-colors">
+                    {ind.name}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-body-slate sm:text-sm">
+                    {ind.shortDescription}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 6: OUR WORK */}
+      <section className="section-padding border-t border-line bg-surface">
+        <div className="container-site">
+          <SectionHeading
+            eyebrow="Our Work"
+            title="Selected sample &amp; demo project blueprints."
+            description="Every entry below is clearly labelled Sample / Demo until verified client launches are published. Filter by project type to explore our architecture."
+            action={
+              <Button to="/work" variant="secondary">
+                View Full Portfolio
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            }
+          />
+
+          <div className="mt-8 flex flex-wrap gap-2">
+            {workCategories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setWorkFilter(cat)}
+                className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                  workFilter === cat
+                    ? 'border-navy bg-navy text-white'
+                    : 'border-line bg-white text-body-slate hover:border-brand/40 hover:text-navy'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filteredWork.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 7: WHY CHOOSE US */}
+      <section className="section-padding border-t border-line bg-white">
+        <div className="container-site">
+          <SectionHeading
+            eyebrow="Why Choose Us"
+            title="Built for reliability, transparency, and measurable momentum."
+            align="center"
+          />
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {siteConfig.whyChooseUs.map((item) => (
+              <div key={item.title} className="rounded-2xl border border-line bg-surface p-6 sm:p-7">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                  <ServiceIcon name={item.icon} className="h-5 w-5" />
+                </span>
+                <h3 className="mt-5 font-display text-lg font-bold text-navy">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-body-slate">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 8: SEE HOW WE WORK (7 Exact Steps + View Our Process Button) */}
+      <ProcessSteps bgClass="bg-surface" showProcessButton />
+
+      {/* SECTION 9: CASE STUDIES */}
+      <section className="section-padding bg-white">
+        <div className="container-site">
+          <SectionHeading
+            eyebrow="Case Studies"
+            title="Structured problem-to-solution case study frameworks."
+            description="Sample blueprints demonstrating how we document client problems, technical architecture, features, and verified outcomes without fabricated statistics."
+            action={
+              <Button to="/work" variant="secondary">
+                All Case Studies
+              </Button>
+            }
+          />
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {caseStudyHighlights.map((cs) => (
+              <article
+                key={cs.slug}
+                className="card-surface-hover flex h-full flex-col p-6 sm:p-7"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <Badge tone="blue">{cs.category}</Badge>
+                  <span className="text-[11px] font-medium text-muted">Sample / Demo</span>
+                </div>
+                <h3 className="mt-4 font-display text-xl font-bold text-navy">
+                  {cs.title}
+                </h3>
+                <div className="mt-4 space-y-3 text-sm text-body-slate flex-1">
+                  <p>
+                    <strong className="text-navy">Problem:</strong> {cs.problem}
+                  </p>
+                  <p>
+                    <strong className="text-navy">Solution:</strong> {cs.solution}
+                  </p>
+                </div>
+                <div className="mt-6 border-t border-line pt-4">
+                  <Link
+                    to={`/work/${cs.slug}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-hover"
+                  >
+                    Read Case Study
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 10: CLIENT TESTIMONIALS (Labelled Placeholders Only) */}
+      <section className="section-padding border-t border-line bg-surface">
+        <div className="container-site">
+          <SectionHeading
+            eyebrow="Client Testimonials"
+            title="Verified client feedback slots (placeholders until approved)."
+            description="We never publish invented reviews. Replace these cards with approved client testimonials after project sign-off."
+            align="center"
+          />
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {placeholderTestimonials.map((item, idx) => (
+              <TestimonialCard
+                key={idx}
+                label="Placeholder Testimonial"
+                quote={item.quote}
+                author={item.author}
+                role={item.role}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 11: BOOK A CALL CTA */}
+      <CtaSection />
+
+      {/* SECTION 12: FAQs */}
+      <section className="section-padding border-t border-line bg-surface">
+        <div className="container-site">
+          <div className="mx-auto max-w-3xl">
+            <SectionHeading
+              eyebrow="FAQs"
+              title="Common questions about working with our global team."
+              align="center"
+            />
+            <div className="mt-10">
+              <FaqAccordion items={siteConfig.homeFaqs} />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Showreel Modal */}
-      {showreelOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Agency showreel preview"
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-navy/85 p-4 backdrop-blur-sm"
-          onClick={() => setShowreelOpen(false)}
-        >
-          <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-navy shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setShowreelOpen(false)}
-              aria-label="Close showreel modal"
-              className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
-            >
-              <X className="h-5 w-5" />
-            </button>
-            <div className="flex aspect-video flex-col items-center justify-center gap-4 bg-slate-900 px-6 text-center text-white">
-              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand/20 text-blue-400">
-                <Film className="h-8 w-8" />
-              </span>
-              <h3 className="font-display text-2xl font-bold">
-                Agency Showreel Placeholder
-              </h3>
-              <p className="max-w-md text-sm text-slate-300">
-                Replace this placeholder modal with your hosted Vimeo, YouTube, or MP4 studio showreel embed once production footage is finalised.
-              </p>
-              <Button to="/portfolio" variant="primary" size="sm" onClick={() => setShowreelOpen(false)}>
-                Explore Photo &amp; Video Portfolio
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* SECTION 13: PROFESSIONAL FOOTER (rendered by Layout) */}
     </>
   );
 }

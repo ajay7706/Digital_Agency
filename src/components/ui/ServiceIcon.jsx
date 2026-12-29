@@ -1,12 +1,41 @@
-import { Camera, Layers, Search, Target, Share2, BarChart3 } from 'lucide-react';
+import {
+  Code2,
+  BrainCircuit,
+  Users,
+  TrendingUp,
+  ShieldCheck,
+  Layers,
+  Globe2,
+  BarChart3,
+  HeartPulse,
+  GraduationCap,
+  ShoppingBag,
+  Building2,
+  Landmark,
+  Cpu,
+  Briefcase,
+  Rocket,
+  Factory,
+} from 'lucide-react';
 
 const iconMap = {
-  Camera,
+  Code2,
+  BrainCircuit,
+  Users,
+  TrendingUp,
+  ShieldCheck,
   Layers,
-  Search,
-  Target,
-  Share2,
+  Globe2,
   BarChart3,
+  HeartPulse,
+  GraduationCap,
+  ShoppingBag,
+  Building2,
+  Landmark,
+  Cpu,
+  Briefcase,
+  Rocket,
+  Factory,
 };
 
 export function ServiceIcon({ name, className = 'h-5 w-5' }) {
